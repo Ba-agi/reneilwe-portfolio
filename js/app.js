@@ -1485,7 +1485,7 @@
       var pin = function (pt, label, big, t, left) {
         var a = (t / 1400) % 1; ctx.strokeStyle = 'rgba(233,75,135,' + (0.7 * (1 - a)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(pt[0], pt[1], (big ? 8 : 5) + a * (big ? 24 : 12), 0, 7); ctx.stroke();
         ctx.fillStyle = '#E94B87'; ctx.beginPath(); ctx.arc(pt[0], pt[1], big ? 6 : 4, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(pt[0], pt[1], big ? 2.2 : 1.4, 0, 7); ctx.fill();
-        if (label) { ctx.font = (big ? '700 15px' : '600 12px') + ' "Bricolage Grotesque",Arial,sans-serif'; ctx.fillStyle = tex ? '#fff' : '#0A0A0A'; if (tex) { ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 6; } ctx.textBaseline = 'middle'; ctx.textAlign = left ? 'right' : 'left'; if (!tex) { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(label, pt[0] + (left ? -1 : 1) * (big ? 14 : 10), pt[1] + 1); } ctx.fillText(label, pt[0] + (left ? -1 : 1) * (big ? 14 : 10), pt[1] + 1); ctx.shadowBlur = 0; }
+        if (label) { ctx.font = (big ? '700 15px' : '600 12px') + ' "Inter Tight",Arial,sans-serif'; ctx.fillStyle = tex ? '#fff' : '#0A0A0A'; if (tex) { ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 6; } ctx.textBaseline = 'middle'; ctx.textAlign = left ? 'right' : 'left'; if (!tex) { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(label, pt[0] + (left ? -1 : 1) * (big ? 14 : 10), pt[1] + 1); } ctx.fillText(label, pt[0] + (left ? -1 : 1) * (big ? 14 : 10), pt[1] + 1); ctx.shadowBlur = 0; }
       };
       var draw = function (t) {
         requestAnimationFrame(draw); if (!vis || !W) return; var dt = Math.min(80, t - (lastT || t)); lastT = t;
@@ -1513,7 +1513,7 @@
           for (b0 = Math.floor((lat - 0.4) / st) * st; b0 < lat + 0.4; b0 += st) { p = P(lon, b0, R); if (p[1] > 0 && p[1] < H) { ctx.moveTo(0, p[1]); ctx.lineTo(W, p[1]); } }
           ctx.stroke();
           var j1 = P(JHB[0], JHB[1], R), s1 = P(APK[0], APK[1], R); ctx.globalAlpha = ga; ctx.setLineDash([4, 5]); ctx.strokeStyle = tex ? 'rgba(255,255,255,.7)' : 'rgba(10,10,10,.45)'; ctx.beginPath(); ctx.moveTo(j1[0], j1[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke(); ctx.setLineDash([]);
-          pin(j1, 'Johannesburg CBD', false, t, false); pin(s1, 'Auckland Park', true, t + 500, true); ctx.globalAlpha = 1;
+          ctx.strokeStyle = 'rgba(233,75,135,.16)'; ctx.lineWidth = 1; [0.16, 0.3, 0.46].forEach(function (f) { ctx.beginPath(); ctx.arc(s1[0], s1[1], Math.max(W, H) * f, 0, 7); ctx.stroke(); }); pin(j1, '', false, t, false); ctx.font = '600 12px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; var jl = 'Johannesburg CBD', jw = ctx.measureText(jl).width / 2 + 6, jx = Math.max(jw, Math.min(W - jw, j1[0])); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(jl, jx, j1[1] + 12); ctx.fillStyle = '#0A0A0A'; ctx.fillText(jl, jx, j1[1] + 12); pin(s1, 'Auckland Park', true, t + 500, true); ctx.globalAlpha = 1;
         } else { var jp = P(JHB[0], JHB[1], R); if (jp[2] > 0.1) pin(jp, z > 2.2 ? 'Johannesburg' : '', z > 6, t, z < 6); }
       };
       size(); window.addEventListener('resize', size); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) size(); }).observe(cv);
@@ -1784,13 +1784,13 @@
     (function () {
       var add = function (sel, html, cls) { var h = $(sel); if (!h) return; var s = document.createElement('span'); s.className = 'hx ' + cls; s.setAttribute('aria-hidden', 'true'); s.innerHTML = html; h.appendChild(s); h.classList.add('has-hx'); };
       /* 04 In the room: two stage lights sweep behind the words, and a sound-level meter beats beside them */
-      add('#br-h', '<i></i><i></i>', 'hx-beams'); add('#br-h', '<i></i><i></i><i></i><i></i><i></i>', 'hx-eq');
+      add('#br-h', '<i></i><i></i>', 'hx-beams');
       /* 05 After Hours: a clock that races round, with likes rising off it */
-      add('#ah-h', '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path class="hh" d="M24 24V13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="mh" d="M24 24V8" stroke="#E94B87" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#E94B87"/></svg><b>\u2665\uFE0E</b><b>\u2665\uFE0E</b><b>\u2665\uFE0E</b>', 'hx-clock');
+      void ('#ah-h', '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path class="hh" d="M24 24V13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="mh" d="M24 24V8" stroke="#E94B87" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#E94B87"/></svg><b>\u2665\uFE0E</b><b>\u2665\uFE0E</b><b>\u2665\uFE0E</b>', 'hx-clock');
       /* 06 Marketing DNA: five connected points, one per capability, firing in turn */
       void ('#dna-h', '<svg viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"><path d="M32 24L10 10M32 24L54 9M32 24L8 38M32 24L56 37M32 24L32 44"/></g><circle class="c0" cx="32" cy="24" r="6"/><circle class="n n1" cx="10" cy="10" r="4"/><circle class="n n2" cx="54" cy="9" r="4"/><circle class="n n3" cx="56" cy="37" r="4"/><circle class="n n4" cx="32" cy="44" r="4"/><circle class="n n5" cx="8" cy="38" r="4"/></svg>', 'hx-net');
       /* 07 Contact: a message on its way */
-      var tk = $('.ct-talk'); if (tk) { var s = document.createElement('span'); s.className = 'hx hx-chat'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<i></i><i></i><i></i>'; tk.appendChild(s); }
+      var tk = null; if (tk) { var s = document.createElement('span'); s.className = 'hx hx-chat'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<i></i><i></i><i></i>'; tk.appendChild(s); }
       /* 01 Digital Desk: "AI generated" keeps glitching into code under its strike-through */
       var gl = $$('#dd-h .hm-strike');
       if (gl.length) { var gOn = false, GC = '01#/<>_%'; if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { gOn = es[0].isIntersecting; }).observe($('#dd-h')); else gOn = true;

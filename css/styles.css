@@ -2475,7 +2475,7 @@ h2.has-hx{position:relative;isolation:isolate}
 @property --c1{syntax:'<color>';inherits:true;initial-value:rgba(233,75,135,.26)}
 @property --c2{syntax:'<color>';inherits:true;initial-value:rgba(255,190,140,.3)}
 @property --c3{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.9)}
-:root{--f-new:"Bricolage Grotesque","Archivo","Helvetica Neue",Arial,sans-serif;--f-is:"Newsreader",Georgia,"Times New Roman",serif}
+:root{--f-new:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-is:"Newsreader",Georgia,"Times New Roman",serif}
 /* living background: three soft lights behind every light section; their colours change with the section, their position with the scroll */
 #amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--paper);--sp:0;transition:--c1 1.6s ease,--c2 1.6s ease,--c3 1.6s ease}
 #amb i{position:absolute;border-radius:50%;will-change:transform}
@@ -3044,3 +3044,34 @@ h2.has-hx{position:relative;isolation:isolate}
 @keyframes dnaBreathe{50%{transform:translate(-50%,-50%) scale(1.035)}}
 #dna .dna-char{top:40%;margin:6% 0 0 -2.4%}
 @media (max-width:1000px){#dna .dna-map svg.dna-brain{width:92%;top:36%}#dna .dna-char{top:36%;width:44%;margin:-4% 0 0 -22%}#dna .dna-nodes .node{width:max-content!important;max-width:none!important;left:auto;right:auto}}
+
+/* ============ AUDIT PASS (1 Dec): one type system, readable small text, proper tap targets ============ */
+:root{--pink-ink:#C2185B}
+/* A. the landing speaks the same typographic language as every other section: condensed capitals + serif italic accent */
+.h2-name{font-family:var(--f-impact);text-transform:uppercase;letter-spacing:-.012em;line-height:.84;font-size:min(8.6vw,19.5vh,180px)}
+@media (max-width:900px){.h2-name{font-size:min(19vw,150px)}}
+.h2-l .c{font-variation-settings:"wght" calc(390 + var(--w,700)*.63),"wdth" calc(var(--wd,90)*.95 - 9)}
+.h2-dot{font-weight:900}
+.h2-line{font-weight:400;letter-spacing:-.02em}
+.sc-h{font-family:var(--f-impact);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.94;font-stretch:76%;font-variation-settings:"wdth" 76}
+.sc-h em{text-transform:none;font-size:1.02em;font-variation-settings:normal}
+#sec-say strong,.h2-map-now b,.dna-nodes .node{font-family:var(--f-ui)}
+/* 2. small pink and grey text on light backgrounds now clears 4.5:1 */
+.sec:not(.dark) :is(b.pink,.label.k,.label.go,.w-viewed b,.dd-say b,.bd-go,.grav-hint i,.hot .serif):not(.build *):not(.on-dark *):not(.dark *),.h2 .ix b,.dd-track-now b,#dna .dna-nodes .node:not([aria-pressed=true]) b{color:var(--pink-ink)}
+.h2-seg button:not([aria-pressed=true]){color:rgba(10,10,10,.68)}
+.h2-panel .h2-map-now span,.h2-card-k,.sc-k i{color:rgba(10,10,10,.68);opacity:1}
+.h2-scroll,.dd-bar-k,.dd-track-k{opacity:1;color:rgba(10,10,10,.68)}
+/* 3. nothing in the real interface is set below 11px */
+.h2-win-tag,.h2-win-credit,.h2-panel .h2-map-now span,.ix b,.duo-tag,.dd-rail-k,.pv-rec,.pv-at,.pv-dna em,.dna-hint,.dna-hint span,#dna .dna-nodes .node b,.cn-hud span,.b-view,li>span.tag,.h2-eyebrow,.dd-pills-bar .pipe button .label,.dd-track-now b,.kw-chips button{font-size:max(11px,.6875rem)!important}
+/* 6. tap targets */
+.h2-prog button{height:28px}
+.h2-prog{margin-block:-5px}
+/* 5 + 8. phone: her words sit above her, not on her shoulder; contact links in an even grid */
+@media (max-width:900px){
+  .h2-stage{display:flex;flex-direction:column;align-items:center}
+  .h2-say{position:relative;order:-1;left:auto;right:auto;top:auto;max-width:min(280px,86%);margin:0 0 6px;border-radius:18px 18px 18px 4px;text-align:left;font-size:.86rem}
+  .h2-say::after{right:auto;left:22px;bottom:-12px}
+  .ct-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:center}
+  .ct-actions .ct-primary{grid-column:1/-1;justify-self:start}
+  .ct-actions .tx-link{justify-self:start}
+}
