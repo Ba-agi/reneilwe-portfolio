@@ -1567,6 +1567,16 @@
       dd.classList.add('dd-player'); dd._go = go; go(0, false);
     })();
     $$('#digital-desk details.sc-more').forEach(function (d) { d.addEventListener('toggle', function () { window.dispatchEvent(new Event('resize')); }); });
+    /* phones: the chapters are a sideways swipe, so the stage follows the card in view (and the finale below it) */
+    (function () {
+      var rail = $('.dd-scenes'), build = $('#dd-build'); if (!dd || !rail || !build || !window.matchMedia('(max-width:700px)').matches) return;
+      var cards = $$('.chapter.scene', rail), tick = false;
+      var cur = function () { var x = rail.scrollLeft + rail.clientWidth * 0.4, k = 0; cards.forEach(function (c, i) { if (c.offsetLeft <= x) k = i; }); return k; };
+      var upd = function () { tick = false; if (dd._setStage) dd._setStage(build.getBoundingClientRect().top < window.innerHeight * 0.55 ? 5 : cur()); };
+      var req = function () { if (!tick) { tick = true; requestAnimationFrame(upd); } };
+      dd._go = function (k) { if (k >= 5) { build.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } rail.scrollTo({ left: cards[k].offsetLeft - 20, behavior: 'smooth' }); var t = rail.getBoundingClientRect().top; if (t < 90 || t > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + t - 130, behavior: 'smooth' }); };
+      rail.addEventListener('scroll', req, { passive: true }); window.addEventListener('scroll', req, { passive: true }); upd();
+    })();
     var box = $('#sec-say'), sw = $('#sec-sweep'); if (!box) return;
     var S = [['digital-desk', '01', 'Digital Desk'], ['concept-lab', '02', 'Concept Lab'], ['content', '03', 'Content Studio'], ['brands', '04', 'Brands in Motion'], ['after-hours', '05', 'After Hours'], ['dna', '06', 'Marketing DNA'], ['contact', '07', 'Contact']];
     var now = '', hide = 0, sr = false;

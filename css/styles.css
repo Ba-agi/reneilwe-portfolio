@@ -3128,3 +3128,64 @@ h2.has-hx{position:relative;isolation:isolate}
 .sc-more summary .sm-bench i:nth-child(2),.sc-more summary .sm-bench i:nth-child(4){background:#F7F4EF}
 .sc-more summary:hover .sm-bench i{transform:none;background:var(--pink)}
 .sc-more summary:hover .sm-bench i:nth-child(2),.sc-more summary:hover .sm-bench i:nth-child(4){background:#F7F4EF}
+
+/* ============ PHONE REVAMP: full-bleed, shorter, swipeable. One clear thing per screen. ============ */
+html,body{margin:0}
+@media (max-width:700px){
+  /* rhythm: transitions and sections stop eating whole screens of empty space */
+  .chap{min-height:0!important;padding-block:48px!important}
+  .sec:not(.h2):not(.interlude){padding-block:44px!important}
+  #digital-desk{padding-top:0!important}
+  .sec-head{margin-bottom:22px!important}
+  /* landing: name, line, buttons, her, where she is. The section list lives in the menu. */
+  #top.h2>.h2-grid{padding-top:78px;padding-bottom:26px}
+  .h2-name{font-size:min(20.5vw,150px)}
+  .h2-pos{font-size:.95rem}
+  .h2-stage{margin-top:16px}
+  #top.h2 .hero-char{height:clamp(250px,70vw,310px)}
+  .h2-ctl{margin-top:-10px}
+  .h2-panel{margin-top:14px;padding:10px 10px 12px;border-radius:22px}
+  .h2-win{height:150px}
+  .h2-idx{display:none}
+  /* editorial band */
+  .interlude{padding-block:40px!important}
+  .ledger{gap:0 14px}
+  /* Digital Desk */
+  #digital-desk .dd-desk .dd-meta{gap:12px 16px;padding-top:12px}
+  .dd-rail .duo .character{height:clamp(190px,46vw,240px)!important}
+  .dd-rail .duo-human{height:clamp(160px,38vw,200px)}
+  #digital-desk .chapter.scene{padding:18px 16px;border-radius:20px}
+  .dd-scenes{gap:14px}
+  .sc-h{font-size:clamp(1.55rem,7.4vw,2.1rem)}
+  .sc-top{gap:16px}
+  /* Concept Lab: three projects become one swipeable row */
+  #lab{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gx,20px)*-1);padding:4px var(--gx,20px) 12px;scroll-padding-inline:var(--gx,20px)}
+  #lab::-webkit-scrollbar{display:none}
+  #lab>.world{flex:0 0 82%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+  #lab-try::after{content:"  ·  swipe sideways";color:var(--pink-ink)}
+  /* Brands: twelve names in two tidy columns instead of one long ladder */
+  #wall{display:grid!important;grid-template-columns:1fr 1fr;gap:0 18px;padding-inline:var(--gx,20px)}
+  #wall .wall-row{display:contents}
+  #wall .brand{width:100%;min-width:0;padding-block:12px;transform:none!important}
+  #wall .brand .b-name,#wall .brand>span:first-child{font-size:clamp(1.15rem,5.7vw,1.5rem)!important;line-height:1;white-space:normal}
+  /* Marketing DNA: the four CV lists swipe sideways */
+  #sc-grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gx,20px)*-1);padding:4px var(--gx,20px) 12px;scroll-padding-inline:var(--gx,20px);align-items:stretch}
+  #sc-grid::-webkit-scrollbar{display:none}
+  #sc-grid>div{flex:0 0 80%;scroll-snap-align:start;padding:16px;border-radius:18px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 30px -22px rgba(60,30,60,.5);opacity:1!important;transform:none!important}
+  /* section announcer: small, at the thumb, never over a heading */
+  #sec-say{top:auto;bottom:16px;padding:7px 16px 7px 7px;gap:10px;transform:translate(-50%,18px) scale(.94)}
+  #sec-say.on{transform:translate(-50%,0) scale(1)}
+  #sec-say b{width:32px;height:32px;font-size:.78rem}
+  #sec-say strong{font-size:.95rem}
+  #sec-say small{font-size:.5rem}
+}
+@media (max-width:700px){
+  /* Digital Desk: the five chapters swipe sideways like story cards; the stage row on top follows */
+  .dd-scenes{display:flex!important;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gx,20px)*-1);padding:4px var(--gx,20px) 14px;scroll-padding-inline:var(--gx,20px)}
+  .dd-scenes::-webkit-scrollbar{display:none}
+  .dd-scenes>.chapter.scene{flex:0 0 88%;scroll-snap-align:start;min-width:0}
+  .dd-rail::after{content:"Swipe the cards  \2192\FE0E";display:block;margin-top:6px;font:600 .68rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--pink-ink);text-align:center}
+  .sc-vis .copyx{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .sc-vis .copyx>*{min-width:0}
+  .sc-vis .copyx>:not(figure){display:none}
+}
