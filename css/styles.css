@@ -3075,3 +3075,56 @@ h2.has-hx{position:relative;isolation:isolate}
   .ct-actions .ct-primary{grid-column:1/-1;justify-self:start}
   .ct-actions .tx-link{justify-self:start}
 }
+
+/* ============ teaser bars: reserved detail that asks to be opened ============ */
+.sc-more{border-top:0;margin-top:6px}
+.sc-more summary{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:clamp(12px,1.6vw,22px);padding:12px 12px 12px 14px;border-radius:22px;background:#0A0A0A;color:#F7F4EF;box-shadow:0 18px 40px -22px rgba(10,10,10,.7);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,background .35s ease}
+/* a slow light sweeps across so the bar never looks asleep */
+.sc-more summary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(233,75,135,.55) 50%,transparent 65%);transform:translateX(-120%);animation:smSweep 4.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes smSweep{0%,45%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.sc-more summary:hover,.sc-more summary:focus-visible{transform:translateY(-3px);box-shadow:0 26px 50px -22px rgba(233,75,135,.75);background:#161616}
+.sm-tx{display:grid;gap:5px;min-width:0}
+.sm-tx b{font:700 clamp(.98rem,1.25vw,1.16rem)/1.1 var(--f-ui);letter-spacing:-.015em}
+.sm-tx small{font:400 .82rem/1.25 var(--f-ui);color:rgba(247,244,239,.72)}
+.sm-cta{font:600 .68rem/1 var(--f-ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,239,.75);display:grid}
+.sm-cta span{grid-area:1/1;transition:opacity .25s ease,transform .3s ease}
+.sm-cta .c{opacity:0;transform:translateY(6px)}
+.sc-more[open] .sm-cta .o{opacity:0;transform:translateY(-6px)}.sc-more[open] .sm-cta .c{opacity:1;transform:none}
+.sc-more summary>i{width:46px;height:46px;background:var(--pink);color:#fff;font-size:1.4rem;box-shadow:0 0 0 0 rgba(233,75,135,.7);animation:smRing 2s ease-out infinite}
+@keyframes smRing{0%{box-shadow:0 0 0 0 rgba(233,75,135,.7)}70%,100%{box-shadow:0 0 0 14px rgba(233,75,135,0)}}
+.sc-more summary:hover>i{background:#fff;color:var(--pink);transform:scale(1.08) rotate(90deg)}
+.sc-more[open] summary>i{transform:rotate(45deg);background:#fff;color:#0A0A0A;animation:none}
+.sc-more[open] summary{background:#161616}
+.sc-more[open] summary::before{animation:none}
+/* the little live previews */
+.sm-ic{position:relative;width:74px;height:54px;border-radius:14px;background:rgba(247,244,239,.1);border:1px solid rgba(247,244,239,.16);display:grid;place-items:center;overflow:hidden;flex:none}
+.sm-bench{display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:10px 0}
+.sm-bench i{width:8px;border-radius:3px 3px 0 0;background:var(--pink);animation:smBar 1.8s ease-in-out infinite;height:30%}
+.sm-bench i:nth-child(2){background:#F7F4EF;animation-delay:.2s}.sm-bench i:nth-child(3){animation-delay:.4s}.sm-bench i:nth-child(4){background:#F7F4EF;animation-delay:.6s}
+@keyframes smBar{0%,100%{height:28%}50%{height:92%}}
+.sm-kw b{display:block;width:58px;padding:5px 7px;border-radius:99px;background:#F7F4EF;color:#0A0A0A;font:600 .6rem/1 var(--f-ui);text-align:left;overflow:hidden;white-space:nowrap;border-right:2px solid var(--pink);animation:smType 2.6s steps(7) infinite}
+@keyframes smType{0%{width:16px}55%,85%{width:58px}100%{width:16px}}
+.sm-swap b{grid-area:1/1;font:700 .62rem/1 var(--f-ui);letter-spacing:.02em;animation:smFlipA 3s ease-in-out infinite}
+.sm-swap b:nth-child(1){color:rgba(247,244,239,.6);text-decoration:line-through}
+.sm-swap b:nth-child(2){color:var(--pink);font:italic 500 .9rem/1 var(--f-serif);animation-name:smFlipB}
+@keyframes smFlipA{0%,40%{opacity:1;transform:none}50%,90%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes smFlipB{0%,40%{opacity:0;transform:translateY(10px)}50%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+.sm-site{display:block;padding:0}
+.sm-site u{position:absolute;top:7px;width:5px;height:5px;border-radius:50%;background:rgba(247,244,239,.5)}
+.sm-site u:nth-child(1){left:8px;background:var(--pink)}.sm-site u:nth-child(2){left:17px}.sm-site u:nth-child(3){left:26px}
+.sm-site::before{content:"";position:absolute;left:8px;right:8px;top:19px;bottom:8px;border-radius:5px;background:linear-gradient(#F7F4EF 0 0) 6px 6px/60% 4px no-repeat,linear-gradient(rgba(247,244,239,.5) 0 0) 6px 15px/40% 3px no-repeat,rgba(247,244,239,.14)}
+.sm-site s{position:absolute;width:9px;height:9px;border-radius:50% 50% 50% 0;background:var(--pink);left:20px;top:26px;animation:smCur 3s ease-in-out infinite}
+@keyframes smCur{0%,100%{transform:translate(0,0)}40%{transform:translate(26px,10px)}55%{transform:translate(26px,10px) scale(.75)}70%{transform:translate(8px,14px)}}
+/* on the black finale the bar flips to light */
+.sc-more.on-dark summary{background:#F7F4EF;color:#0A0A0A;padding-bottom:12px}
+.sc-more.on-dark .sm-tx small,.sc-more.on-dark .sm-cta{color:rgba(10,10,10,.68)}
+.sc-more.on-dark .sm-ic{background:#0A0A0A;border-color:#0A0A0A}
+.sc-more.on-dark summary:hover{background:#fff}
+.sc-more.on-dark[open] summary{background:#fff}
+.sc-more.on-dark[open] summary>i{background:#0A0A0A;color:#fff}
+.motion-paused .sc-more summary::before,.motion-paused .sc-more summary>i,.motion-paused .sm-ic *{animation:none!important}
+@media (max-width:700px){.sc-more summary{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:10px;border-radius:18px}.sm-cta{display:none}.sm-ic{width:54px;height:46px}.sm-tx small{font-size:.76rem}.sc-more summary>i{width:40px;height:40px}}
+.sc-more summary .sm-bench i{display:block;width:8px;height:30%;border-radius:3px 3px 0 0;background:var(--pink);color:transparent;font-size:0;transform:none;transition:none;box-shadow:none}
+.sc-more summary .sm-bench i:nth-child(2),.sc-more summary .sm-bench i:nth-child(4){background:#F7F4EF}
+.sc-more summary:hover .sm-bench i{transform:none;background:var(--pink)}
+.sc-more summary:hover .sm-bench i:nth-child(2),.sc-more summary:hover .sm-bench i:nth-child(4){background:#F7F4EF}
