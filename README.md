@@ -11,7 +11,7 @@ A plain website: no build step, no installs. Upload this whole folder to any web
 | `js/content.js`   | The editable data: activations, social posts, CV details, case studies   |
 | `js/app.js`       | The behaviour: 3D character, map, scrolling effects                      |
 | `js/geo.js`       | Map data for the globe on the landing                                    |
-| `assets/`         | All images, videos, the 3D character and the CV PDF                      |
+| `assets/`         | All images, videos, the 3D character                       |
 
 ## Put it online (pick one)
 
@@ -40,7 +40,6 @@ Open the file in any text editor (Notepad, VS Code), change the text between the
 | Brand activations (events, dates, photos)      | `js/content.js`, search for `activations`                      |
 | Social Mode videos and captions                | `js/content.js`, search for `social`                           |
 | Marketing DNA thoughts and evidence            | `js/content.js`, search for `dna:`                             |
-| The CV download                                | Replace `assets/documents/Reneilwe_Moagi_CV.pdf` (same name)   |
 | A photo                                        | Replace the file in `assets/` using the same file name         |
 | Brand pink / background white                  | `css/styles.css`, search for `--pink` and `--paper`            |
 | Map location                                   | `js/app.js`, search for `Auckland Park`                        |

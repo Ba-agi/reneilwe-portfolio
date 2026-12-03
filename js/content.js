@@ -11,8 +11,7 @@ window.RM = {
     location: 'Johannesburg, South Africa',
     linkedin: 'https://www.linkedin.com/in/reneilwe-moagi-747962307/',
     instagram: { handle: '@reneilwe._mm', url: 'https://www.instagram.com/reneilwe._mm/' },
-    tiktok: { handle: '@reneilwe_mm', url: 'https://www.tiktok.com/@reneilwe_mm' },
-    cv: 'assets/documents/Reneilwe_Moagi_CV.pdf'
+    tiktok: { handle: '@reneilwe_mm', url: 'https://www.tiktok.com/@reneilwe_mm' }
   },
 
   /* CHARACTER LAYER. Phase 1 = supplied 2D character renders, cut out and layered.
