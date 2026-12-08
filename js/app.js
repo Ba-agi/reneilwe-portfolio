@@ -1439,7 +1439,7 @@
       var cv = $('#h2-globe'), G = window.RMGEO, box = $('#h2-map'); if (!cv || !G || !cv.getContext) return;
       var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, D = Math.PI / 180;
       var JHB = [28.0473, -26.2041], APK = [27.999, -26.184];
-      var LV = [{ t: 'The world', s: 'Earth', c: [20, -8], z: 1, d: 3200 }, { t: 'South Africa', s: 'Southern Africa', c: [25, -28.6], z: 3.4, d: 3200 }, { t: 'Johannesburg', s: 'Gauteng, South Africa', c: [28.0, -26.17], z: 400, d: 4200 }, { t: 'Auckland Park', s: 'Johannesburg · 26.18° S, 28.00° E', c: [28.006, -26.186], z: 1900, d: 5200 }];
+      var LV = [{ t: 'The world', s: 'Earth', c: [20, -8], z: 1, d: 3200 }, { t: 'South Africa', s: 'Southern Africa', c: [24.6, -28.8], z: 5.4, d: 3600 }, { t: 'Johannesburg', s: 'Gauteng, South Africa', c: [28.0, -26.17], z: 400, d: 4200 }, { t: 'Auckland Park', s: 'Johannesburg · 26.18° S, 28.00° E', c: [28.006, -26.186], z: 1900, d: 5200 }];
       /* approximate, hand-placed geography for the city levels (illustrative, not survey data) */
       var CITY = {
         edge: [[27.84, -26.30], [27.83, -26.20], [27.86, -26.12], [27.95, -26.05], [28.06, -26.03], [28.14, -26.08], [28.17, -26.18], [28.15, -26.27], [28.05, -26.31], [27.93, -26.32]],
@@ -1525,12 +1525,26 @@
         if (tex) paint(R, z); else if (z < 6) { ctx.globalAlpha = Math.max(0, Math.min(1, (3 - z) / 1.6)); var g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(233,75,135,.12)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(10,10,10,.14)'; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1; }
         var i, p, dr = Math.min(2.6, 1.1 + z * 0.22), wa = tex ? 0 : Math.max(0, Math.min(1, (40 - z) / 30));
         if (wa > 0) { ctx.fillStyle = '#0A0A0A'; for (i = 0; i < G.dots.length; i += 2) { p = P(G.dots[i], G.dots[i + 1], R); if (p[2] <= 0.02 || p[0] < -4 || p[0] > W + 4 || p[1] < -4 || p[1] > H + 4) continue; ctx.globalAlpha = wa * (0.25 + 0.6 * p[2]); ctx.beginPath(); ctx.arc(p[0], p[1], dr * (0.6 + 0.4 * p[2]), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+        if (z < 8 && !tex) {   /* globe: latitude and longitude lines so it reads as a planet, not a disc */
+          ctx.strokeStyle = 'rgba(10,10,10,' + (0.09 * Math.max(0, Math.min(1, (8 - z) / 4))).toFixed(3) + ')'; ctx.lineWidth = 1; var g1, g2, q0, on2;
+          for (g1 = -150; g1 <= 180; g1 += 30) { ctx.beginPath(); on2 = false; for (g2 = -84; g2 <= 84; g2 += 6) { q0 = P(g1, g2, R); if (q0[2] > 0.02) { if (on2) ctx.lineTo(q0[0], q0[1]); else ctx.moveTo(q0[0], q0[1]); on2 = true; } else on2 = false; } ctx.stroke(); }
+          for (g2 = -60; g2 <= 60; g2 += 30) { ctx.beginPath(); on2 = false; for (g1 = -180; g1 <= 180; g1 += 6) { q0 = P(g1, g2, R); if (q0[2] > 0.02) { if (on2) ctx.lineTo(q0[0], q0[1]); else ctx.moveTo(q0[0], q0[1]); on2 = true; } else on2 = false; } ctx.stroke(); }
+          if (z < 2.4) { var hz = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.22); hz.addColorStop(0, 'rgba(233,75,135,.28)'); hz.addColorStop(1, 'rgba(233,75,135,0)'); ctx.fillStyle = hz; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 7); ctx.arc(cx, cy, R, 0, 7, true); ctx.fill(); }
+        }
         var zc = P(25, -29, R);
         if (zc[2] > 0.25) {
           var za = Math.max(0, Math.min(1, (zc[2] - 0.25) * 3)) * Math.max(0, Math.min(1, (300 - z) / 200));
           if (za > 0) { ctx.beginPath(); G.za.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (c, n) { var q = P(c[0], c[1], R); if (n) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }); }); ctx.globalAlpha = za; ctx.fillStyle = 'rgba(233,75,135,' + (tex ? (lv === 0 ? 0.35 : 0.12) : (lv === 0 ? 0.5 : 0.2)) + ')'; ctx.fill('evenodd'); ctx.strokeStyle = tex ? '#FF7FB0' : '#E94B87'; ctx.lineWidth = z > 2 ? 1.8 : 1.2; ctx.stroke(); ctx.globalAlpha = 1; }
           var da = Math.max(0, Math.min(1, (z - 2) / 2)) * Math.max(0, Math.min(1, (120 - z) / 80));
           if (da > 0 && !tex) { ctx.fillStyle = '#E94B87'; ctx.globalAlpha = da * 0.55; for (i = 0; i < G.zd.length; i += 2) { p = P(G.zd[i], G.zd[i + 1], R); ctx.beginPath(); ctx.arc(p[0], p[1], Math.min(2.4, 1 + z * 0.08), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+        }
+        if (z > 2.2 && z < 60 && !tex) {   /* country level: oceans, neighbours and main cities, in the same hand as the city map */
+          var ca = Math.max(0, Math.min(1, (z - 2.2) / 0.8)) * Math.max(0, Math.min(1, (40 - z) / 25)), lab = function (s, lo, la, font, col, dy) { var q = P(lo, la, R); if (q[2] < 0.2 || q[0] < 20 || q[0] > W - 20 || q[1] < 12 || q[1] > H - 12) return null; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(s, q[0], q[1] + (dy || 0)); ctx.fillStyle = col; ctx.fillText(s, q[0], q[1] + (dy || 0)); return q; };
+          ctx.globalAlpha = ca;
+          [['Atlantic Ocean', 12.5, -31], ['Indian Ocean', 36.5, -33]].forEach(function (o) { lab(o[0], o[1], o[2], 'italic 500 11px "Newsreader",Georgia,serif', 'rgba(40,90,150,.8)'); });
+          [['NAMIBIA', 17.6, -23.6], ['BOTSWANA', 24, -22.8], ['MOZAMBIQUE', 34, -23.4]].forEach(function (o) { lab(o[0], o[1], o[2], '600 8.5px "Inter Tight",Arial,sans-serif', 'rgba(10,10,10,.5)'); });
+          [['Cape Town', 18.42, -33.92], ['Durban', 31.03, -29.86], ['Gqeberha', 25.6, -33.96]].forEach(function (o) { var q = P(o[1], o[2], R); if (q[2] < 0.2) return; ctx.fillStyle = '#0A0A0A'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.6, 0, 7); ctx.fill(); lab(o[0], o[1], o[2], '600 10px "Inter Tight",Arial,sans-serif', '#0A0A0A', -10); });
+          ctx.globalAlpha = ca * 0.8; ctx.fillStyle = '#0A0A0A'; ctx.font = '700 9px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', W - 16, H - 30); ctx.beginPath(); ctx.moveTo(W - 16, H - 24); ctx.lineTo(W - 20, H - 12); ctx.lineTo(W - 16, H - 15); ctx.lineTo(W - 12, H - 12); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
         }
         if (z > 60) {   /* city level: a hand-drawn schematic of Johannesburg (ring roads, the M1, named areas), then the streets around Auckland Park */
           var ga = Math.min(1, (z - 60) / 120), near = Math.max(0, Math.min(1, (z - 700) / 500)), far = 1 - near, pt;
@@ -1615,8 +1629,27 @@
       var cur = function () { var x = rail.scrollLeft + rail.clientWidth * 0.4, k = 0; cards.forEach(function (c, i) { if (c.offsetLeft <= x) k = i; }); return k; };
       var upd = function () { tick = false; if (dd._setStage) dd._setStage(build.getBoundingClientRect().top < window.innerHeight * 0.55 ? 5 : cur()); };
       var req = function () { if (!tick) { tick = true; requestAnimationFrame(upd); } };
-      dd._go = function (k) { if (k >= 5) { build.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } rail.scrollTo({ left: cards[k].offsetLeft - 20, behavior: 'smooth' }); var t = rail.getBoundingClientRect().top; if (t < 90 || t > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + t - 130, behavior: 'smooth' }); };
+      dd._go = function (k) { if (k >= 5) { build.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } rail.scrollTo({ left: cards[k].offsetLeft - 20, behavior: 'smooth' }); var t = rail.getBoundingClientRect().top; if (t < 90 || t > window.innerHeight * 0.6) (function (sc) { if (sc) sc.scrollTo({ top: sc.scrollTop + t - 130, behavior: 'smooth' }); })($('#ddx')); };
       rail.addEventListener('scroll', req, { passive: true }); window.addEventListener('scroll', req, { passive: true }); upd();
+    })();
+    /* FlexiSolutions: a short road map on the page; the full story opens as its own screen */
+    (function () {
+      var x = $('#ddx'), road = $('#ddr'); if (!dd || !x || !road) return;
+      var stops = $$('.ddr-road button', road), lastFocus = null, k = 0, held = false;
+      x.addEventListener('scroll', function () { window.dispatchEvent(new Event('scroll')); }, { passive: true });
+      var open = function (i) {
+        lastFocus = document.activeElement; dd.classList.add('dd-open'); document.documentElement.classList.add('ddx-lock'); x.setAttribute('aria-hidden', 'false'); x.scrollTop = 0;
+        window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'));
+        setTimeout(function () { var c = $('#ddx-close'); if (c) c.focus({ preventScroll: true }); if (i > 0) { var pb = $$('#dd-pipe button')[i]; if (pb) pb.click(); } }, 520);
+      };
+      var close = function () { dd.classList.remove('dd-open'); document.documentElement.classList.remove('ddx-lock'); x.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
+      stops.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); b.addEventListener('pointerenter', function () { held = true; mark(i); }); b.addEventListener('pointerleave', function () { held = false; }); });
+      $('#ddr-open').addEventListener('click', function () { open(0); });
+      $$('.ddx-close,.ddx-back', x).forEach(function (b) { b.addEventListener('click', close); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('dd-open')) close(); });
+      /* the road walks itself: one stop lights at a time, problem to solution, then starts again */
+      var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); };
+      mark(0); setInterval(function () { if (paused || held || document.hidden || dd.classList.contains('dd-open')) return; mark((k + 1) % stops.length); }, 1700);
     })();
     var box = $('#sec-say'), sw = $('#sec-sweep'); if (!box) return;
     var S = [['digital-desk', '01', 'Digital Desk'], ['concept-lab', '02', 'Concept Lab'], ['content', '03', 'Content Studio'], ['brands', '04', 'Brands in Motion'], ['after-hours', '05', 'After Hours'], ['dna', '06', 'Marketing DNA'], ['contact', '07', 'Contact']];
