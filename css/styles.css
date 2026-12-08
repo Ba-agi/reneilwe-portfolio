@@ -3659,3 +3659,75 @@ html.ddx-lock #sec-say{display:none}
 .ddw-duo .duo-human{height:clamp(140px,min(12.4vw,21.5vh),190px)}
 .ddw-ba{min-height:clamp(240px,27vw,400px)}
 @media (max-width:900px){.ddw .ddr-open.go{grid-template-columns:minmax(0,1fr)}.ddw-ba{min-height:0}.ddw-duo .duo .character{height:clamp(180px,48vw,240px)!important}.ddw-duo .duo-human{height:clamp(148px,39.5vw,198px)}.ddw{max-width:100%}.ddr-cap{text-align:left}}
+
+/* ============ summary heading: the robot line is typed and struck out, the human line is written in ============ */
+.ddw-body #dd-h{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ddt{margin:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:14px;row-gap:clamp(2px,.6vw,8px)}
+.ddt-from,.ddt-to{font:600 clamp(.7rem,.95vw,.86rem)/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:rgba(10,10,10,.6)}
+.ddt-ai{position:relative;justify-self:start;font:500 clamp(1.5rem,3.1vw,2.9rem)/1.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:-.04em;color:rgba(10,10,10,.55);white-space:nowrap}
+.ddt-type{display:inline-block;overflow:hidden;vertical-align:bottom;border-right:.08em solid var(--pink);width:12ch;animation:ddtType 8s steps(12) infinite,kCaret .7s steps(2) infinite}
+.ddt-strike{position:absolute;left:-3%;right:-3%;top:54%;height:.11em;border-radius:99px;background:var(--pink);transform-origin:left;transform:scaleX(0) rotate(-2deg);animation:ddtStrike 8s cubic-bezier(.7,0,.2,1) infinite}
+.ddt-hu{position:relative;justify-self:start;font:italic 450 clamp(3rem,7vw,6.4rem)/.95 var(--f-serif);letter-spacing:-.03em;color:var(--pink);white-space:nowrap;padding-bottom:.12em}
+.ddt-hu>span{display:inline-block;clip-path:inset(-10% 100% -20% 0);animation:ddtWrite 8s cubic-bezier(.3,.8,.2,1) infinite}
+.ddt-hu svg{position:absolute;left:0;bottom:0;width:100%;height:.16em;overflow:visible}
+.ddt-hu path{fill:none;stroke:#0A0A0A;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ddtLine 8s ease-in-out infinite}
+@keyframes ddtType{0%{width:0}18%,92%{width:12ch}100%{width:0}}
+@keyframes ddtStrike{0%,22%{transform:scaleX(0) rotate(-2deg)}30%,92%{transform:scaleX(1) rotate(-2deg)}100%{transform:scaleX(0) rotate(-2deg)}}
+@keyframes ddtWrite{0%,32%{clip-path:inset(-10% 100% -20% 0)}50%,92%{clip-path:inset(-10% -4% -20% 0)}100%{clip-path:inset(-10% 100% -20% 0)}}
+@keyframes ddtLine{0%,50%{stroke-dashoffset:1}62%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.motion-paused .ddt *{animation:none!important}.motion-paused .ddt-type{width:12ch}.motion-paused .ddt-strike{transform:scaleX(1) rotate(-2deg)}.motion-paused .ddt-hu>span{clip-path:none}.motion-paused .ddt-hu path{stroke-dashoffset:0}
+@media (max-width:900px){.ddt{grid-template-columns:1fr;row-gap:4px}.ddt-hu{font-size:clamp(2.8rem,15vw,4rem)}.ddt-ai{font-size:clamp(1.4rem,7vw,2rem)}}
+
+/* ============ CASE STUDY v2: open, full-width scenes that arrive as you scroll ============ */
+.ddx{transition:background-color .9s ease!important}
+.ddx[data-s="0"]{background-color:#EEF0F4}.ddx[data-s="1"]{background-color:#E9EFFF}.ddx[data-s="2"]{background-color:#FFF3E6}.ddx[data-s="3"]{background-color:#F1EAFF}.ddx[data-s="4"]{background-color:#FFE9F1}.ddx[data-s="5"]{background-color:#0A0A0A}
+.ddx .dd-story{grid-template-columns:minmax(230px,.26fr) minmax(0,1fr);gap:clamp(20px,3.4vw,60px)}
+.ddx .dd-scenes{gap:0}
+/* scenes: no cards. Each stage is an open spread with its number set huge behind it */
+.ddx .chapter.scene{position:relative;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;padding:clamp(40px,7vw,110px) 0 clamp(54px,8vw,120px)!important;min-height:min(86vh,820px);align-content:center;opacity:1!important;filter:none!important;transform:none!important}
+.ddx .chapter.scene::before{content:"0" counter(st);position:absolute;right:-.04em;top:clamp(6px,2vw,30px);font:900 clamp(9rem,24vw,22rem)/.8 var(--f-impact);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(10,10,10,.1);z-index:0;pointer-events:none;transition:-webkit-text-stroke-color .6s ease,transform 1s cubic-bezier(.2,.8,.2,1);transform:translateY(30px)}
+.ddx .chapter.scene.st-now::before{-webkit-text-stroke-color:rgba(233,75,135,.55);transform:none}
+.ddx .chapter.scene>.ch-body{position:relative;z-index:1}
+/* the hand-off to the next stage */
+.ddx .chapter.scene[data-next]::after{content:attr(data-next) "  \2193\FE0E";position:absolute;left:0;bottom:clamp(14px,2vw,30px);font:600 .7rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.55);padding-top:14px;border-top:2px solid var(--pink);width:min(260px,60%)}
+.ddx .sc-k b{width:44px;height:44px;font-size:.95rem}
+.ddx .sc-k span{font-size:.8rem}
+.ddx .sc-h{font-size:clamp(2.2rem,4.6vw,4.6rem);max-width:13ch}
+.ddx .sc-p{font-size:clamp(1.05rem,1.35vw,1.3rem);max-width:38ch}
+.ddx .sc-top{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,70px)}
+.ddx .sc-vis .sc-shot .pv-browser{box-shadow:0 40px 80px -36px rgba(20,20,60,.6);border-radius:14px}
+.ddx .sc-more{margin-top:clamp(18px,2.6vw,34px)}
+.ddx .sc-more[open] summary{margin-bottom:6px}
+/* arrivals */
+.ddx.rvl .rv2{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.ddx.rvl .rv2.in{opacity:1;transform:none}
+.ddx.rvl .sc-h.rv2{clip-path:inset(0 0 100% 0);transform:translateY(40px);transition:clip-path .9s cubic-bezier(.2,.8,.2,1) .08s,transform 1s cubic-bezier(.2,.8,.2,1) .08s,opacity .5s ease}
+.ddx.rvl .sc-h.rv2.in{clip-path:inset(-10% -5% -20% -5%)}
+.ddx.rvl .sc-p.rv2{transition-delay:.18s}.ddx.rvl .chips.rv2{transition-delay:.28s}
+.ddx.rvl .sc-vis.rv2{transform:translateX(70px) rotate(2.5deg) scale(.96);transition-delay:.15s}
+.ddx.rvl .sc-vis.rv2.in{transform:none}
+.ddx.rvl .chips.rv2 li{opacity:0;transform:scale(.7);transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.6,.3,1)}
+.ddx.rvl .chips.rv2.in li{opacity:1;transform:none}
+.ddx.rvl .chips.rv2.in li:nth-child(2){transition-delay:.06s}.ddx.rvl .chips.rv2.in li:nth-child(3){transition-delay:.12s}.ddx.rvl .chips.rv2.in li:nth-child(4){transition-delay:.18s}.ddx.rvl .chips.rv2.in li:nth-child(5){transition-delay:.24s}.ddx.rvl .chips.rv2.in li:nth-child(6){transition-delay:.3s}.ddx.rvl .chips.rv2.in li:nth-child(7){transition-delay:.36s}.ddx.rvl .chips.rv2.in li:nth-child(8){transition-delay:.42s}
+.ddx.rvl .ddx-hero .dd-meta>div.rv2:nth-child(2){transition-delay:.1s}.ddx.rvl .ddx-hero .dd-meta>div.rv2:nth-child(3){transition-delay:.2s}.ddx.rvl .ddx-hero .dd-meta>div.rv2:nth-child(4){transition-delay:.3s}
+.ddx.rvl .laptop.rv2{transform:translateY(60px) scale(.92)}.ddx.rvl .laptop.rv2.in{transform:none}
+.motion-paused .ddx.rvl .rv2{opacity:1!important;transform:none!important;clip-path:none!important}
+/* the two characters ride along in their own soft dock */
+.ddx .dd-rail{top:138px;padding:14px 10px;border-radius:26px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 26px 50px -34px rgba(60,30,60,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ddx .dd-rail .duo .character{height:clamp(170px,min(15vw,30vh),250px)!important}
+.ddx .dd-rail .duo-human{height:clamp(140px,min(12.4vw,24.6vh),206px)}
+.ddx .dd-rail .duo-col:first-child{width:clamp(110px,10vw,150px)}.ddx .dd-rail .duo-col:last-child{width:clamp(104px,9.4vw,140px)}
+.ddx-hero{position:relative;overflow:hidden}
+.ddx-hero::after{content:"";position:absolute;right:-10%;top:-30%;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(233,75,135,.3),transparent);pointer-events:none;animation:ambA 16s ease-in-out infinite alternate}
+.ddx-hero .wrap{position:relative;z-index:1}
+@media (max-width:1100px){.ddx .dd-story{grid-template-columns:1fr}.ddx .dd-rail{position:static}}
+@media (max-width:700px){
+  .ddx .chapter.scene{padding:34px 0 62px!important;min-height:0}
+  .ddx .chapter.scene::before{font-size:8.5rem;top:4px;-webkit-text-stroke-width:1.5px}
+  .ddx .sc-top{grid-template-columns:1fr}
+  .ddx .sc-h{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .ddx.rvl .sc-vis.rv2{transform:translateY(34px)}
+}
+.ddx.rvl .sc-h.rv2{clip-path:none!important;opacity:0;transform:translateY(46px) skewY(2deg);transition:opacity .7s ease .08s,transform 1s cubic-bezier(.2,.8,.2,1) .08s}
+.ddx.rvl .sc-h.rv2.in{opacity:1;transform:none}
+.ddt-hu{font-size:clamp(2.6rem,5.6vw,5.2rem)}

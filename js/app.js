@@ -1653,6 +1653,15 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('dd-open')) close(); });
       /* the road walks itself: one stop lights at a time, problem to solution, then starts again */
       var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); if (cap) { $('b', cap).textContent = $('.ddr-t', stops[n]).textContent; $('span', cap).textContent = $('.ddr-d', stops[n]).textContent; } if (!dd.classList.contains('dd-open')) { if (dd._setStage) dd._setStage(n); if (dd._say) dd._say(n); typeUrl(SLUG[n]); } };
+      /* case study: things arrive as you reach them, and the page tint shifts with the stage */
+      x.classList.add('rvl');
+      var scn = $$('.scene', x), K2 = ['The problem', 'The yardstick', 'The questions', 'The plan', 'The voice', 'The result'];
+      scn.forEach(function (s, i) { if (i < 5) s.dataset.next = 'Next · 0' + (i + 2) + ' ' + K2[i + 1]; });
+      if ('IntersectionObserver' in window) {
+        var rio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }); }, { root: x, rootMargin: '0px 0px -14% 0px', threshold: 0.08 });
+        $$('.ddx-hero .label,.ddx-hero .ddx-h,.ddx-hero .dd-meta>div,.ddx-scroll,.scene .sc-k,.scene .sc-h,.scene .sc-p,.scene .chips,.scene .sc-vis,.scene .sc-more,.build .build-type,.build .laptop,.dd-end', x).forEach(function (el, i) { el.classList.add('rv2'); rio.observe(el); });
+      } 
+      var pp2 = $('#dd-pipe'); if (pp2) new MutationObserver(function () { var n = 0; $$('button', pp2).forEach(function (b, i) { if (b.classList.contains('now')) n = i; }); x.dataset.s = n; }).observe(pp2, { attributes: true, subtree: true, attributeFilter: ['class'] });
       /* the two characters live in the summary pane and move into the case study when it opens */
       var duo = $('.dd-guide.duo', dd), dHome = $('#ddw-duo'), rail = $('.dd-rail', dd);
       var place = function (inside) { if (!duo) return; if (inside && rail) rail.insertBefore(duo, rail.firstChild); else if (dHome) dHome.appendChild(duo); window.dispatchEvent(new Event('resize')); };
