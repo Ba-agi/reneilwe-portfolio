@@ -3213,3 +3213,30 @@ html,body{margin:0}
 .bcb:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .motion-paused .bcb-arrow{animation:none}
 @media (max-width:900px){.ct-actions .bcb{grid-column:1/-1;justify-self:start}}
+
+/* map window v2: a fifth, wider progress segment for the tour of the six sections; the row being shown lights up */
+.h2-prog{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr)!important}
+.h2-tour{display:grid;align-items:center;height:28px}
+.h2-tour::before{content:"";grid-area:1/1;height:3px;border-radius:3px;background:rgba(10,10,10,.12)}
+.h2-tour i{grid-area:1/1;height:3px;border-radius:3px;background:#0A0A0A;transform-origin:left;transform:scaleX(var(--p,0))}
+.ix.auto{padding-left:10px;color:var(--pink-ink)}
+.ix.auto i{opacity:1;transform:none}
+.h2-idx:has(.ix.auto) .ix:not(.auto){opacity:.4}
+
+/* ============ contact: the two pills as one matched pair, with eyes that look alive ============ */
+.ct-pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ct-pair .ct-primary,.ct-pair .bcb{height:56px;min-height:56px;box-sizing:border-box}
+.ct-pair .ct-primary{padding:0 14px 0 24px;gap:11px;font:600 .8rem/1 var(--f-ui);letter-spacing:.12em;animation:none!important;box-shadow:0 14px 30px -16px rgba(233,75,135,.7)}
+.ct-pair .bcb{width:208px}
+.ct-pair .bcb-label{font:600 .8rem/1 var(--f-ui);letter-spacing:.12em}
+.ct-primary .eyes{display:inline-flex;gap:4px!important;margin-left:8px;padding:5px 7px;border-radius:999px;background:rgba(10,10,10,.14);vertical-align:middle}
+.ct-primary .eyes b{position:relative;width:24px!important;height:24px!important;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 55%,#e8dcd4 100%)!important;box-shadow:inset 0 2px 3px rgba(60,20,30,.35),inset 0 0 0 1px rgba(10,10,10,.55)!important}
+/* iris: warm brown ring, dark pupil, a catch-light that stays put */
+.ct-primary .eyes b::after{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle at 34% 30%,#fff 0 9%,transparent 11%),radial-gradient(circle,#0A0A0A 0 30%,#3b1c0b 32%,#8a4b22 55%,#5a2d12 78%,#2a1206 100%);box-shadow:0 0 0 1px rgba(20,8,2,.6);transform:translate(calc(var(--ex,0)*1.25px),calc(var(--ey,0)*1.25px));transition:transform .09s linear}
+/* upper lid: rests slightly lowered, blinks, lifts when you hover the button */
+.ct-primary .eyes b::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:100%;z-index:1;background:var(--pink);border-bottom:2px solid #0A0A0A;border-radius:0 0 50% 50%/0 0 30% 30%;transform-origin:top;transform:scaleY(.2);animation:lidBlink 4.6s ease-in-out infinite}
+.ct-primary .eyes b:nth-child(2)::before{animation-delay:.04s}
+@keyframes lidBlink{0%,43%,49%,91%,100%{transform:scaleY(.2)}46%{transform:scaleY(1.05)}94%{transform:scaleY(1.05)}97%{transform:scaleY(.2)}}
+.ct-primary:hover .eyes b::before{animation:none;transform:scaleY(.04);transition:transform .2s ease}
+.motion-paused .ct-primary .eyes b::before{animation:none}
+@media (max-width:900px){.ct-actions .ct-pair{grid-column:1/-1}.ct-pair .ct-primary,.ct-pair .bcb{height:52px;min-height:52px}}

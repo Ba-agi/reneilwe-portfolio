@@ -1439,9 +1439,29 @@
       var cv = $('#h2-globe'), G = window.RMGEO, box = $('#h2-map'); if (!cv || !G || !cv.getContext) return;
       var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, D = Math.PI / 180;
       var JHB = [28.0473, -26.2041], APK = [27.999, -26.184];
-      var LV = [{ t: 'The world', s: 'Earth', c: [20, -8], z: 1, d: 3200 }, { t: 'South Africa', s: 'Southern Africa', c: [25, -28.6], z: 3.4, d: 3200 }, { t: 'Johannesburg', s: 'Gauteng, South Africa', c: [27.4, -26.6], z: 13, d: 3200 }, { t: 'Auckland Park', s: 'Johannesburg · 26.18° S, 28.00° E', c: [28.022, -26.194], z: 1050, d: 6000 }];
-      var lv = 0, lon = 20, lat = -8, lz = 0, spin = 20, t0 = performance.now() - 1400, dwell = LV[0].d, vis = true, lastT = 0, peek = false;
-      var tEl = $('#h2-map-t'), sEl = $('#h2-map-s'), now = $('.h2-map-now', box), steps = $$('.h2-prog button', box), tag = $('#h2-win-tag'), pvs = $$('.pv', box);
+      var LV = [{ t: 'The world', s: 'Earth', c: [20, -8], z: 1, d: 3200 }, { t: 'South Africa', s: 'Southern Africa', c: [25, -28.6], z: 3.4, d: 3200 }, { t: 'Johannesburg', s: 'Gauteng, South Africa', c: [28.0, -26.17], z: 400, d: 4200 }, { t: 'Auckland Park', s: 'Johannesburg · 26.18° S, 28.00° E', c: [28.006, -26.186], z: 1900, d: 5200 }];
+      /* approximate, hand-placed geography for the city levels (illustrative, not survey data) */
+      var CITY = {
+        edge: [[27.84, -26.30], [27.83, -26.20], [27.86, -26.12], [27.95, -26.05], [28.06, -26.03], [28.14, -26.08], [28.17, -26.18], [28.15, -26.27], [28.05, -26.31], [27.93, -26.32]],
+        parks: [[28.0, -26.158, 0.012], [28.04, -26.165, 0.008], [27.985, -26.172, 0.006], [28.078, -26.19, 0.008]],
+        motor: [
+          { n: 'N1', at: [27.948, -26.16], p: [[27.925, -26.285], [27.94, -26.22], [27.948, -26.16], [27.97, -26.105], [28.02, -26.065], [28.09, -26.045]] },
+          { n: 'N3', at: [28.128, -26.17], p: [[28.105, -26.285], [28.13, -26.22], [28.128, -26.17], [28.118, -26.10], [28.09, -26.045]] },
+          { n: 'N12', at: [28.02, -26.268], p: [[27.925, -26.285], [27.97, -26.27], [28.02, -26.268], [28.07, -26.272], [28.105, -26.285]] },
+          { n: 'M1', at: [28.037, -26.172], p: [[28.03, -26.268], [28.034, -26.215], [28.036, -26.19], [28.037, -26.172], [28.045, -26.14], [28.058, -26.10], [28.09, -26.045]] }],
+        main: [
+          { n: 'Kingsway Ave', at: [27.992, -26.1835], p: [[27.972, -26.181], [27.99, -26.1832], [28.002, -26.1845], [28.012, -26.1855]] },
+          { n: 'Empire Rd', at: [28.024, -26.187], p: [[28.012, -26.1855], [28.024, -26.187], [28.036, -26.1868]] },
+          { n: 'Beyers Naudé Dr', at: [27.991, -26.166], p: [[28.004, -26.191], [27.998, -26.178], [27.991, -26.166], [27.978, -26.145], [27.962, -26.12]] },
+          { n: 'Main Rd', at: [28.008, -26.176], p: [[28.004, -26.1845], [28.008, -26.176], [28.012, -26.168]] },
+          { n: '', at: [28.0, -26.2], p: [[27.975, -26.199], [28.0, -26.1995], [28.03, -26.201], [28.047, -26.204]] },
+          { n: '', at: [28.05, -26.145], p: [[28.036, -26.186], [28.042, -26.165], [28.043, -26.146], [28.052, -26.12], [28.057, -26.107]] }],
+        local: [[[27.99, -26.176], [27.992, -26.19]], [[27.996, -26.175], [27.998, -26.192]], [[28.002, -26.177], [28.003, -26.193]], [[28.008, -26.182], [28.009, -26.196]], [[27.984, -26.178], [28.004, -26.18]], [[27.986, -26.188], [28.012, -26.19]], [[27.988, -26.193], [28.014, -26.195]], [[28.014, -26.176], [28.016, -26.192]], [[28.02, -26.178], [28.021, -26.196]], [[28.01, -26.172], [28.024, -26.174]], [[28.014, -26.18], [28.03, -26.182]]],
+        far: [['Sandton', 28.057, -26.107], ['Randburg', 28.004, -26.094], ['Soweto', 27.87, -26.262], ['Roodepoort', 27.875, -26.162]],
+        near: [['Melville', 28.009, -26.1755], ['Westdene', 27.988, -26.1795], ['Brixton', 28.003, -26.193], ['Richmond', 28.016, -26.1825], ['Braamfontein', 28.033, -26.193], ['Parktown', 28.031, -26.1795]]
+      };
+      var lv = 0, lon = 20, lat = -8, lz = 0, spin = 20, t0 = performance.now() - 1400, dwell = LV[0].d, vis = true, lastT = 0, peek = false, tour = -1, tourT = 0, hovering = false, ixs = [];
+      var tourBar = $('.h2-tour i', box), tEl = $('#h2-map-t'), sEl = $('#h2-map-s'), now = $('.h2-map-now', box), steps = $$('.h2-prog button', box), tag = $('#h2-win-tag'), pvs = $$('.pv', box);
       var tex = null, tw = 0, th = 0, bc = document.createElement('canvas'), bx = bc.getContext('2d'), bimg = null, bkey = '';
       var ti = new Image(); ti.onload = function () { try { var c = document.createElement('canvas'); tw = c.width = ti.naturalWidth; th = c.height = ti.naturalHeight; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(ti, 0, 0); tex = x.getImageData(0, 0, tw, th).data; box.classList.add('sat'); bkey = ''; } catch (err) { tex = null; } };
       /* satellite texture switched off at the user's request: the crisp dotted globe is used at every level */
@@ -1473,11 +1493,16 @@
         if (!peek) say(LV[lv].t, LV[lv].s);
         t0 = performance.now(); dwell = user ? 9000 : LV[lv].d;
       };
-      steps.forEach(function (b) { b.addEventListener('click', function () { set(+b.dataset.l, true); }); });
+      steps.forEach(function (b) { b.addEventListener('click', function () { if (tour >= 0) hide(); set(+b.dataset.l, true); }); });
       $('#h2-map-go').addEventListener('click', function () { set(lv + 1, true); });
+      /* the window also tours the six sections by itself after the map has zoomed home */
+      var show = function (k, tail) { var a = ixs[k]; peek = true; pvs.forEach(function (v, i) { v.classList.toggle('on', i === k); }); ixs.forEach(function (x, i) { if (x) x.classList.toggle('auto', i === k && tour >= 0); }); box.classList.add('peek'); tag.textContent = 'Preview'; if (a) say($('span', a).textContent, 'Section ' + $('b', a).textContent + (tail || '')); };
+      var hide = function () { peek = false; tour = -1; pvs.forEach(function (v) { v.classList.remove('on'); }); ixs.forEach(function (x) { if (x) x.classList.remove('auto'); }); box.classList.remove('peek'); tag.textContent = 'Based in'; };
+      var TOUR = 2400, tourStep = function (t) { tour += 1; tourT = t; if (tour >= pvs.length) { hide(); set(0, false); return; } show(tour, ''); };
       $$('.ix', box).forEach(function (a) {
-        var on = function () { peek = true; pvs.forEach(function (v, i) { v.classList.toggle('on', i === +a.dataset.pv); }); box.classList.add('peek'); tag.textContent = 'Preview'; say($('span', a).textContent, 'Section ' + $('b', a).textContent + ' · click to open'); };
-        var off = function () { peek = false; pvs.forEach(function (v) { v.classList.remove('on'); }); box.classList.remove('peek'); tag.textContent = 'Based in'; say(LV[lv].t, LV[lv].s); };
+        ixs[+a.dataset.pv] = a;
+        var on = function () { hovering = true; tour = -1; show(+a.dataset.pv, ' · click to open'); };
+        var off = function () { hovering = false; hide(); set(0, false); };
         if (finePointer) { a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); }
         a.addEventListener('focus', on); a.addEventListener('blur', off);
       });
@@ -1489,8 +1514,8 @@
       };
       var draw = function (t) {
         requestAnimationFrame(draw); if (!vis || !W) return; var dt = Math.min(80, t - (lastT || t)); lastT = t;
-        if (paused || peek) t0 += dt; else if (t - t0 > dwell) set(lv + 1, false);
-        steps.forEach(function (b, i) { b.firstElementChild.style.setProperty('--p', i < lv ? 1 : i === lv ? Math.max(0, Math.min(1, (t - t0) / dwell)).toFixed(3) : 0); });
+        if (tour >= 0) { if (paused) tourT += dt; else if (t - tourT > TOUR) tourStep(t); } else if (paused || peek) t0 += dt; else if (t - t0 > dwell) { if (lv === 3 && pvs.length) { tour = -1; tourStep(t); } else set(lv + 1, false); }
+        steps.forEach(function (b, i) { b.firstElementChild.style.setProperty('--p', tour >= 0 ? 1 : i < lv ? 1 : i === lv ? Math.max(0, Math.min(1, (t - t0) / dwell)).toFixed(3) : 0); }); if (tourBar) tourBar.style.setProperty('--p', tour >= 0 ? Math.min(1, (tour + (t - tourT) / TOUR) / pvs.length).toFixed(3) : 0);
         if (peek) return;
         var L = LV[lv], e = 1 - Math.pow(0.001, dt / 1100);
         if (!paused) spin += dt * 0.006;
@@ -1507,13 +1532,29 @@
           var da = Math.max(0, Math.min(1, (z - 2) / 2)) * Math.max(0, Math.min(1, (120 - z) / 80));
           if (da > 0 && !tex) { ctx.fillStyle = '#E94B87'; ctx.globalAlpha = da * 0.55; for (i = 0; i < G.zd.length; i += 2) { p = P(G.zd[i], G.zd[i + 1], R); ctx.beginPath(); ctx.arc(p[0], p[1], Math.min(2.4, 1 + z * 0.08), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
         }
-        if (z > 120) {   /* close in: a fine coordinate grid, the two pins and the line between them */
-          var ga = Math.min(1, (z - 120) / 200), st = 0.02, a0, b0; if (tex) { ctx.fillStyle = 'rgba(6,10,22,' + (0.38 * ga).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); } ctx.strokeStyle = (tex ? 'rgba(255,255,255,' : 'rgba(10,10,10,') + ((tex ? 0.14 : 0.08) * ga).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath();
-          for (a0 = Math.floor((lon - 0.4) / st) * st; a0 < lon + 0.4; a0 += st) { p = P(a0, lat, R); if (p[0] > 0 && p[0] < W) { ctx.moveTo(p[0], 0); ctx.lineTo(p[0], H); } }
-          for (b0 = Math.floor((lat - 0.4) / st) * st; b0 < lat + 0.4; b0 += st) { p = P(lon, b0, R); if (p[1] > 0 && p[1] < H) { ctx.moveTo(0, p[1]); ctx.lineTo(W, p[1]); } }
-          ctx.stroke();
-          var j1 = P(JHB[0], JHB[1], R), s1 = P(APK[0], APK[1], R); ctx.globalAlpha = ga; ctx.setLineDash([4, 5]); ctx.strokeStyle = tex ? 'rgba(255,255,255,.7)' : 'rgba(10,10,10,.45)'; ctx.beginPath(); ctx.moveTo(j1[0], j1[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke(); ctx.setLineDash([]);
-          ctx.strokeStyle = 'rgba(233,75,135,.16)'; ctx.lineWidth = 1; [0.16, 0.3, 0.46].forEach(function (f) { ctx.beginPath(); ctx.arc(s1[0], s1[1], Math.max(W, H) * f, 0, 7); ctx.stroke(); }); pin(j1, '', false, t, false); ctx.font = '600 12px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; var jl = 'Johannesburg CBD', jw = ctx.measureText(jl).width / 2 + 6, jx = Math.max(jw, Math.min(W - jw, j1[0])); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(jl, jx, j1[1] + 12); ctx.fillStyle = '#0A0A0A'; ctx.fillText(jl, jx, j1[1] + 12); pin(s1, 'Auckland Park', true, t + 500, true); ctx.globalAlpha = 1;
+        if (z > 60) {   /* city level: a hand-drawn schematic of Johannesburg (ring roads, the M1, named areas), then the streets around Auckland Park */
+          var ga = Math.min(1, (z - 60) / 120), near = Math.max(0, Math.min(1, (z - 700) / 500)), far = 1 - near, pt;
+          ctx.fillStyle = 'rgba(247,244,239,' + (0.9 * ga).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H);
+          var line = function (pts, w, col, dash) { ctx.beginPath(); pts.forEach(function (c, n) { var q = P(c[0], c[1], R); if (n) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+          var text = function (s, lo, la, size, bold, col, dx, dy) { var q = P(lo, la, R), x = q[0] + (dx || 0), y = q[1] + (dy || 0); if (x < -40 || x > W + 40 || y < 6 || y > H - 6) return; ctx.font = (bold ? '700 ' : '500 ') + size + 'px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; var hw = ctx.measureText(s).width / 2 + 4; x = Math.max(hw, Math.min(W - hw, x)); ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(247,244,239,.95)'; ctx.strokeText(s, x, y); ctx.fillStyle = col; ctx.fillText(s, x, y); };
+          ctx.globalAlpha = ga;
+          ctx.fillStyle = 'rgba(233,75,135,.07)'; ctx.beginPath(); CITY.edge.forEach(function (c, n) { var q = P(c[0], c[1], R); if (n) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(70,150,100,.16)'; CITY.parks.forEach(function (pk) { var q = P(pk[0], pk[1], R), rr = pk[2] * R * D; ctx.beginPath(); ctx.ellipse(q[0], q[1], rr * 1.5, rr, -0.3, 0, 7); ctx.fill(); });
+          CITY.motor.forEach(function (m) { line(m.p, 5 + near * 3, 'rgba(10,10,10,.14)'); line(m.p, 2 + near * 1.5, '#0A0A0A'); });
+          CITY.main.forEach(function (m) { line(m.p, 1.4 + near * 2.6, 'rgba(10,10,10,' + (0.35 + near * 0.3) + ')'); });
+          if (near > 0.02) { ctx.globalAlpha = ga * near; CITY.local.forEach(function (m) { line(m, 1.2, 'rgba(10,10,10,.22)'); }); CITY.main.forEach(function (m) { if (m.n) text(m.n, m.at[0], m.at[1], 9.5, false, 'rgba(10,10,10,.62)', 0, -8); }); ctx.globalAlpha = ga; }
+          CITY.motor.forEach(function (m) { var q = P(m.at[0], m.at[1], R); if (q[0] < 12 || q[0] > W - 12 || q[1] < 10 || q[1] > H - 10) return; ctx.fillStyle = '#0A0A0A'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(q[0] - 11, q[1] - 7, 22, 14, 4); else ctx.rect(q[0] - 11, q[1] - 7, 22, 14); ctx.fill(); ctx.font = '700 9px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#F7F4EF'; ctx.fillText(m.n, q[0], q[1] + 0.5); });
+          ctx.globalAlpha = ga * far; CITY.far.forEach(function (c) { pt = P(c[1], c[2], R); ctx.fillStyle = 'rgba(10,10,10,.55)'; ctx.beginPath(); ctx.arc(pt[0], pt[1], 2.4, 0, 7); ctx.fill(); text(c[0], c[1], c[2], 10.5, true, '#0A0A0A', 0, c[3] || -10); });
+          ctx.globalAlpha = ga * near; CITY.near.forEach(function (c) { text(c[0], c[1], c[2], 10.5, true, 'rgba(10,10,10,.72)', 0, 0); });
+          ctx.globalAlpha = ga;
+          var j1 = P(JHB[0], JHB[1], R), s1 = P(APK[0], APK[1], R);
+          if (far > 0.05) { ctx.globalAlpha = ga * far; pin(j1, '', false, t, false); text('Joburg CBD', JHB[0], JHB[1], 10.5, true, '#0A0A0A', 0, 12); ctx.globalAlpha = ga; }
+          ctx.fillStyle = 'rgba(233,75,135,.14)'; ctx.beginPath(); ctx.arc(s1[0], s1[1], 16 + near * 26 + Math.sin(t / 600) * 2, 0, 7); ctx.fill();
+          pin(s1, '', true, t + 500, false);
+          ctx.font = '700 11.5px "Inter Tight",Arial,sans-serif'; var lb = 'Auckland Park', lw = ctx.measureText(lb).width + 16, lx = Math.max(4, Math.min(W - lw - 4, s1[0] - lw / 2)), ly = s1[1] - 34; if (ly < 30) ly = s1[1] + 14;
+          ctx.fillStyle = '#E94B87'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, lw, 20, 10); else ctx.rect(lx, ly, lw, 20); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lb, lx + 8, ly + 10.5);
+          ctx.globalAlpha = ga * 0.8; ctx.fillStyle = '#0A0A0A'; ctx.font = '700 9px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', W - 16, H - 30); ctx.beginPath(); ctx.moveTo(W - 16, H - 24); ctx.lineTo(W - 20, H - 12); ctx.lineTo(W - 16, H - 15); ctx.lineTo(W - 12, H - 12); ctx.closePath(); ctx.fill();
+          ctx.font = '500 8.5px "Inter Tight",Arial,sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(10,10,10,.55)'; ctx.fillText('Illustrative map, not to scale', 10, H - 12); ctx.globalAlpha = 1;
         } else { var jp = P(JHB[0], JHB[1], R); if (jp[2] > 0.1) pin(jp, z > 2.2 ? 'Johannesburg' : '', z > 6, t, z < 6); }
       };
       size(); window.addEventListener('resize', size); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) size(); }).observe(cv);
