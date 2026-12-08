@@ -3189,3 +3189,27 @@ html,body{margin:0}
   .sc-vis .copyx>*{min-width:0}
   .sc-vis .copyx>:not(figure){display:none}
 }
+
+/* ============ Book a call (WhatsApp): pill with an expanding pink capsule ============ */
+.bcb{position:relative;display:inline-flex;align-items:center;height:54px;width:214px;border-radius:999px;background:#F7F4EF;color:#0A0A0A;text-decoration:none;overflow:hidden;isolation:isolate;box-shadow:0 14px 30px -16px rgba(233,75,135,.7);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;flex:none}
+.bcb-cap{position:absolute;left:4px;top:4px;bottom:4px;width:36%;border-radius:999px;background:var(--pink);display:grid;place-items:center;z-index:0;transition:width .5s cubic-bezier(.3,.9,.2,1)}
+.bcb-arrow{width:28px;height:12px;fill:#0A0A0A;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .25s ease;animation:bcbNudge 1.8s ease-in-out infinite}
+@keyframes bcbNudge{50%{transform:translateX(4px)}}
+.bcb-label{position:absolute;left:calc(36% + 18px);right:14px;z-index:1;font:600 .8rem/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:transform .45s cubic-bezier(.3,.9,.2,1),opacity .3s ease}
+.bcb-phone{position:absolute;inset:0;z-index:2;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .3s ease .1s,transform .45s cubic-bezier(.2,1.4,.3,1) .1s;pointer-events:none}
+.bcb-phone svg{width:26px;height:26px;overflow:visible}
+.bcb-phone .ph{fill:#0A0A0A}
+.bcb-phone .rg{fill:none;stroke:#0A0A0A;stroke-width:1.8;stroke-linecap:round;opacity:0}
+.bcb:is(:hover,:focus-visible,:active){transform:translateY(-3px);box-shadow:0 22px 40px -16px rgba(233,75,135,.9)}
+.bcb:is(:hover,:focus-visible,:active) .bcb-cap{width:calc(100% - 8px)}
+.bcb:is(:hover,:focus-visible,:active) .bcb-arrow{opacity:0;transform:translateX(30px);animation:none}
+.bcb:is(:hover,:focus-visible,:active) .bcb-label{opacity:0;transform:translateX(60px)}
+.bcb:is(:hover,:focus-visible,:active) .bcb-phone{opacity:1;transform:none}
+.bcb:is(:hover,:focus-visible,:active) .bcb-phone svg{animation:bcbShake .7s ease-in-out infinite}
+.bcb:is(:hover,:focus-visible,:active) .rg{animation:bcbRing 1s ease-out infinite}
+.bcb:is(:hover,:focus-visible,:active) .rg.r2{animation-delay:.18s}
+@keyframes bcbShake{0%,100%{rotate:0deg}25%{rotate:-9deg}75%{rotate:9deg}}
+@keyframes bcbRing{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.bcb:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.motion-paused .bcb-arrow{animation:none}
+@media (max-width:900px){.ct-actions .bcb{grid-column:1/-1;justify-self:start}}
