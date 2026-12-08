@@ -3240,3 +3240,6 @@ html,body{margin:0}
 .ct-primary:hover .eyes b::before{animation:none;transform:scaleY(.04);transition:transform .2s ease}
 .motion-paused .ct-primary .eyes b::before{animation:none}
 @media (max-width:900px){.ct-actions .ct-pair{grid-column:1/-1}.ct-pair .ct-primary,.ct-pair .bcb{height:52px;min-height:52px}}
+/* contact: pills on their own row, the three social links together on the row below */
+.ct-actions .ct-pair{flex:0 0 100%}
+@media (max-width:900px){.ct-actions{grid-template-columns:repeat(3,auto)!important;justify-content:start;gap:16px 22px!important}.ct-actions .tx-link{white-space:nowrap}}
