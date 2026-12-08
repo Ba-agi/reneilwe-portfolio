@@ -1624,7 +1624,7 @@
     $$('#digital-desk details.sc-more').forEach(function (d) { d.addEventListener('toggle', function () { window.dispatchEvent(new Event('resize')); }); });
     /* phones: the chapters are a sideways swipe, so the stage follows the card in view (and the finale below it) */
     (function () {
-      var rail = $('.dd-scenes'), build = $('#dd-build'); if (!dd || !rail || !build || !window.matchMedia('(max-width:700px)').matches) return;
+      var rail = $('.dd-scenes'), build = $('#dd-build'); if (true) return;   /* phones scroll the chapters vertically inside the case-study screen now */
       var cards = $$('.chapter.scene', rail), tick = false;
       var cur = function () { var x = rail.scrollLeft + rail.clientWidth * 0.4, k = 0; cards.forEach(function (c, i) { if (c.offsetLeft <= x) k = i; }); return k; };
       var upd = function () { tick = false; if (dd._setStage) dd._setStage(build.getBoundingClientRect().top < window.innerHeight * 0.55 ? 5 : cur()); };
@@ -1635,8 +1635,11 @@
     /* FlexiSolutions: a short road map on the page; the full story opens as its own screen */
     (function () {
       var x = $('#ddx'), road = $('#ddr'); if (!dd || !x || !road) return;
-      var stops = $$('.ddr-road button', road), lastFocus = null, k = 0, held = false;
-      x.addEventListener('scroll', function () { window.dispatchEvent(new Event('scroll')); }, { passive: true });
+      var stops = $$('.ddr-road button', road), cap = $('#ddr-cap'), lastFocus = null, k = 0, held = false, urlEl = $('#ddx-url'), prog = $('#ddx-prog'), SLUG = ['01-identify', '02-benchmark', '03-discover', '04-strategise', '05-write', '06-build'];
+      x.addEventListener('scroll', function () { window.dispatchEvent(new Event('scroll')); if (prog) prog.style.transform = 'scaleX(' + (x.scrollTop / Math.max(1, x.scrollHeight - x.clientHeight)).toFixed(4) + ')'; }, { passive: true });
+      /* the address bar follows the stage, like moving through pages of a site */
+      var pp = $('#dd-pipe'); if (pp && urlEl) new MutationObserver(function () { var n = 0; $$('button', pp).forEach(function (b, i) { if (b.classList.contains('now')) n = i; }); var top = x.scrollTop < 260; var t = top ? 'the-revamp-story' : SLUG[n]; if (urlEl.textContent !== t) { urlEl.textContent = t; urlEl.classList.remove('uflip'); void urlEl.offsetWidth; urlEl.classList.add('uflip'); } }).observe(pp, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      var pane = $('#ddw'); if (pane) pane.addEventListener('click', function (e) { if (!e.target.closest('button,a')) open(0); });
       var open = function (i) {
         lastFocus = document.activeElement; dd.classList.add('dd-open'); document.documentElement.classList.add('ddx-lock'); x.setAttribute('aria-hidden', 'false'); x.scrollTop = 0;
         window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'));
@@ -1648,9 +1651,14 @@
       $$('.ddx-close,.ddx-back', x).forEach(function (b) { b.addEventListener('click', close); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('dd-open')) close(); });
       /* the road walks itself: one stop lights at a time, problem to solution, then starts again */
-      var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); };
+      var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); if (cap) { $('b', cap).textContent = $('.ddr-t', stops[n]).textContent; $('span', cap).textContent = $('.ddr-d', stops[n]).textContent; } };
       mark(0); setInterval(function () { if (paused || held || document.hidden || dd.classList.contains('dd-open')) return; mark((k + 1) % stops.length); }, 1700);
     })();
+    /* contents guide: a marker travels the route and each card lights in turn until someone takes over */
+    (function () { var cards = $$('.ledger.lg2 li'), route = $('.lg-route'); if (!cards.length || !route) return; var n = -1, hold = false, seen = false, dots = $$('b', route);
+      var lg = $('.ledger.lg2'); lg.addEventListener('pointerenter', function () { hold = true; cards.forEach(function (c) { c.classList.remove('on'); }); }); lg.addEventListener('pointerleave', function () { hold = false; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(lg); else seen = true;
+      setInterval(function () { if (paused || hold || !seen || document.hidden) return; n = (n + 1) % cards.length; cards.forEach(function (c, i) { c.classList.toggle('on', i === n); }); dots.forEach(function (d, i) { d.classList.toggle('on', i === n); d.classList.toggle('done', i < n); }); route.style.setProperty('--rp', (n / (cards.length - 1)).toFixed(3)); }, 1500); })();
     var box = $('#sec-say'), sw = $('#sec-sweep'); if (!box) return;
     var S = [['digital-desk', '01', 'Digital Desk'], ['concept-lab', '02', 'Concept Lab'], ['content', '03', 'Content Studio'], ['brands', '04', 'Brands in Motion'], ['after-hours', '05', 'After Hours'], ['dna', '06', 'Marketing DNA'], ['contact', '07', 'Contact']];
     var now = '', hide = 0, sr = false;
