@@ -1185,10 +1185,31 @@
       var box = document.createElement('div'); box.className = 'sc-info';
       box.innerHTML = '<ul class="sc-tiles">' + tiles.map(function (t, i) { return '<li style="--i:' + i + '"><b class="impact" data-n="' + t[0] + '">' + t[0] + '</b><span class="label">' + t[1] + '</span>' + (t[2] ? '<em>' + t[2] + '</em>' : '') + '</li>'; }).join('') + '</ul>' +
         '<div class="sc-time" role="img" aria-label="Timeline of study and work from ' + y0 + ' to today, drawn from the dates listed below"><p class="label mute sc-key"><span><i class="k-study"></i>Study</span><span><i class="k-work"></i>Work</span><span>Drawn from the dates listed below</span></p>' +
-        '<div class="sc-rows"><div class="sc-axis">' + years + '<u style="left:' + pc(nowV) + '%"><span>Now</span></u></div>' + rows.map(function (r, i) { return '<div class="sc-row ' + r.k + (r.live ? ' live' : '') + '" style="--i:' + i + '"><span class="sc-name"><b>' + esc(r.n) + '</b><em>' + esc(r.o) + '</em></span><span class="sc-track"><i style="left:' + pc(r.a) + '%;width:' + (pc(r.b) - pc(r.a)).toFixed(2) + '%"></i></span></div>'; }).join('') + '</div></div>';
+        '<div class="sc-rows"><div class="sc-axis">' + years + '<u style="left:' + pc(nowV) + '%"><span>Now</span></u><b class="sc-ph"><span></span></b></div>' + rows.map(function (r, i) { return '<div class="sc-row ' + r.k + (r.live ? ' live' : '') + '" style="--i:' + i + '"><span class="sc-name"><b>' + esc(r.n) + '</b><em>' + esc(r.o) + '</em><small>' + esc(r.d.replace(' to ', ' \u2013 ')) + '</small></span><span class="sc-track"><i style="left:' + pc(r.a) + '%;width:' + (pc(r.b) - pc(r.a)).toFixed(2) + '%"></i></span></div>'; }).join('') + '</div></div>';
       grid.parentNode.insertBefore(box, grid);
-      var fire = function () { box.classList.add('in'); if (paused) return; $$('[data-n]', box).forEach(function (el) { var end = +el.dataset.n, t0 = performance.now(); var st = function (t) { var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * k); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); };
-      if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fire(); } }, { threshold: 0.3 }); io.observe(box); } else box.classList.add('in');
+      /* plays like a loading sequence: the four counts tick up one after another, then each bar loads in date order */
+      var tl = $$('.sc-tiles li', box), rw = $$('.sc-row', box), ph = $('.sc-ph', box), phT = $('.sc-ph span', box), timers = [], T = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+      var count = function (el) { var end = +el.dataset.n, t0 = performance.now(); var st = function (t) { var k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(end * k); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+      var reset = function () { timers.forEach(clearTimeout); timers = []; tl.forEach(function (li) { li.classList.remove('on'); $('b', li).textContent = '0'; }); rw.forEach(function (r) { r.classList.remove('go'); }); if (ph) { ph.classList.remove('on'); ph.style.left = '0%'; } box.classList.remove('done'); };
+      var play = function () {
+        reset(); box.classList.add('in');
+        if (paused) { tl.forEach(function (li) { li.classList.add('on'); $('b', li).textContent = $('b', li).dataset.n; }); rw.forEach(function (r) { r.classList.add('go'); }); box.classList.add('done'); return; }
+        tl.forEach(function (li, i) { T(250 + i * 520, function () { li.classList.add('on'); count($('b', li)); }); });
+        var base = 250 + tl.length * 520 + 300;
+        rw.forEach(function (r, i) { T(base + i * 1000, function () { r.classList.add('go'); if (ph) { ph.classList.add('on'); ph.style.left = pc(rows[i].b) + '%'; phT.textContent = rows[i].live ? 'Now' : Math.floor(rows[i].b - 0.01); } }); });
+        T(base + rw.length * 1000 + 600, function () { box.classList.add('done'); if (ph) ph.classList.remove('on'); });
+      };
+      var rp = document.createElement('button'); rp.type = 'button'; rp.className = 'sc-replay'; rp.innerHTML = '<i aria-hidden="true">↻︎</i> Replay'; rp.addEventListener('click', play); var hd = $('.shortcut .sc-head'); if (hd) hd.appendChild(rp);
+      if ('IntersectionObserver' in window) { var seenS = false; new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !seenS) play(); seenS = v; }, { threshold: 0.25 }).observe(box); } else play();
+      /* everything is linked: a tile lights its list, a list item lights its bar, and a bar lights its item */
+      setTimeout(function () {
+        var cols = $$('#sc-grid>div'); cols.forEach(function (c, i) { var h3 = $('h3', c); if (h3 && !$('i', h3)) h3.insertAdjacentHTML('beforeend', '<i>' + $$('li', c).length + '</i>'); c.dataset.c = i; });
+        tl.forEach(function (li, i) { li.tabIndex = 0; li.setAttribute('role', 'button'); var go = function () { cols.forEach(function (c, n) { c.classList.toggle('hot', n === i); }); tl.forEach(function (x, n) { x.classList.toggle('sel', n === i); }); if (cols[i] && window.innerWidth < 701) cols[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); }; li.addEventListener('click', go); li.addEventListener('pointerenter', go); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+        var items = $$('li', cols[0] || document.createElement('div')).concat($$('li', cols[1] || document.createElement('div')));
+        var link = function (name, on) { rw.forEach(function (r) { if ($('.sc-name b', r).textContent === name) r.classList.toggle('hot', on); }); items.forEach(function (li) { var bb = $('b', li); if (bb && bb.textContent === name) li.classList.toggle('hot', on); }); };
+        items.forEach(function (li) { var nm = $('b', li).textContent; li.addEventListener('pointerenter', function () { link(nm, true); }); li.addEventListener('pointerleave', function () { link(nm, false); }); });
+        rw.forEach(function (r) { var nm = $('.sc-name b', r).textContent; r.addEventListener('pointerenter', function () { link(nm, true); }); r.addEventListener('pointerleave', function () { link(nm, false); }); });
+      }, 0);
     })();
     var col = function (title, items) { return '<div><h3 class="label">' + title + '</h3><ul>' + items + '</ul></div>'; };
     $('#sc-grid').innerHTML =
