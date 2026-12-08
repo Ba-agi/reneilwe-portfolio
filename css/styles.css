@@ -3585,3 +3585,77 @@ html.ddx-lock #sec-say{display:none}
 @media (min-width:901px){.ib .ib-art{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 63%);mask-image:linear-gradient(90deg,transparent 0,transparent 50%,#000 63%)}}
 @media (min-width:901px){.ib .ib-art{-webkit-mask-image:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.26) 32%,rgba(0,0,0,.26) 62%,#000 76%);mask-image:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.26) 32%,rgba(0,0,0,.26) 62%,#000 76%)}}
 .interlude .thesis .tz{text-shadow:0 2px 18px rgba(10,10,10,.85)}
+
+/* ============ DIGITAL DESK v8: the summary pane holds the conversation, a draggable before/after and a doorway ============ */
+.ddw-body{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"copy ba" "duo ba" "road road" "go go";gap:clamp(12px,1.8vw,24px) clamp(18px,2.6vw,40px)}
+.ddw-body .dd-desk{align-self:end}
+.ddw-body .dd-desk>div{gap:12px!important}
+.ddw-body #dd-h{font-size:clamp(1.9rem,3.7vw,3.4rem)!important}
+.ddw-body .dd-desk .serif{font-size:clamp(1rem,1.3vw,1.2rem)!important;max-width:34ch!important}
+/* the two characters, mid-argument */
+.ddw-duo{grid-area:duo;align-self:start;min-width:0}
+.ddw-duo .duo{grid-template-columns:auto auto;justify-content:start;column-gap:clamp(10px,2vw,34px);row-gap:8px}
+.ddw-duo .duo .character{height:clamp(190px,min(17vw,30vh),270px)!important}
+.ddw-duo .duo-human{height:clamp(156px,min(14vw,25vh),222px)}
+.ddw-duo .duo-col:first-child{width:clamp(150px,14vw,210px)}.ddw-duo .duo-col:last-child{width:clamp(140px,13vw,190px)}
+.ddw-duo .duo-b.ai,.ddw-duo .duo-b.hu{width:100%;font-size:.74rem;padding:8px 10px;min-height:4.4em}
+.ddw-duo .duo-b.hu{font-size:.8rem}
+.ddw-duo .dd-say{display:none}
+/* before / after */
+.ddw-ba{grid-area:ba;position:relative;align-self:stretch;min-height:clamp(260px,34vw,460px);border-radius:16px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;border:1px solid rgba(10,10,10,.12);box-shadow:0 26px 54px -28px rgba(20,20,60,.6);background:#0A0A0A}
+.ddw-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;pointer-events:none;-webkit-user-drag:none}
+.ddw-ba img.b{filter:saturate(.3) contrast(.95)}
+.ddw-ba img.a{clip-path:inset(0 0 0 var(--x))}
+.ba-tag{position:absolute;top:12px;padding:7px 11px;border-radius:999px;font:700 .64rem/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.ba-tag.b{left:12px;background:#0A0A0A;color:#F7F4EF}.ba-tag.a{right:12px;background:var(--pink);color:#fff}
+.ba-h{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,10,.25);pointer-events:none}
+.ba-h::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--pink);border:3px solid #fff;box-shadow:0 10px 24px -8px rgba(10,10,10,.6),0 0 0 0 rgba(233,75,135,.6);animation:smRing 2s ease-out infinite}
+.ba-h i{position:absolute;top:50%;z-index:1;font-style:normal;color:#fff;font-size:.8rem;line-height:1;transform:translateY(-50%)}
+.ba-h i:first-child{right:6px}.ba-h i:last-child{left:6px}
+.ba-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:rgba(10,10,10,.78);color:#F7F4EF;font:600 .64rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transition:opacity .4s ease}
+.ddw-ba.used .ba-hint{opacity:0}
+/* the doorway */
+.ddw .ddr{display:contents}
+.ddw .ddr-road{grid-area:road}
+.ddw .ddr-cap{grid-area:road;align-self:end;display:none}
+.ddw-body{grid-template-areas:"copy ba" "duo ba" "road road" "cap cap" "go go"}
+.ddw .ddr-road{grid-area:road}.ddw .ddr-cap{grid-area:cap;display:block;margin-top:-6px}
+.ddw .ddr-open.go{grid-area:go;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.6vw,20px);padding:10px 10px 10px clamp(14px,1.8vw,22px);border-radius:999px;background:#0A0A0A;color:#F7F4EF;overflow:visible;box-shadow:0 22px 46px -22px rgba(10,10,10,.8)}
+.ddw .ddr-open.go::before{border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(233,75,135,.5) 50%,transparent 65%);overflow:hidden}
+.ddw .ddr-open.go{overflow:hidden}
+.go-k{font:600 .68rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(247,244,239,.8);white-space:nowrap}
+.go-bar{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:999px;background:rgba(247,244,239,.1);border:1px solid rgba(247,244,239,.2);min-width:0}
+.go-url{font:500 clamp(.86rem,1.2vw,1.05rem)/1 ui-monospace,Menlo,Consolas,monospace;color:#F7F4EF;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.go-url b{color:rgba(247,244,239,.5);font-weight:400;margin:0 1px}
+.go-url #go-type{color:var(--pink)}
+.go-url u{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:var(--pink);animation:kCaret .7s steps(2) infinite}
+.go-btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 10px 0 24px;border-radius:999px;background:var(--pink);color:#fff;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s ease;animation:goPress 3.2s ease-in-out infinite}
+.go-btn b{font:700 clamp(.9rem,1.2vw,1.05rem)/1 var(--f-ui);letter-spacing:-.005em}
+.go-btn i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0A0A0A;color:#fff;font-style:normal;font-size:1rem}
+.ddw .ddr-open.go:hover .go-btn{transform:scale(1.05);background:#fff;color:#0A0A0A}
+/* a pointer drifts in and presses the button, on a loop */
+.go-cur{position:absolute;right:54px;bottom:2px;width:26px;height:26px;fill:#fff;stroke:#0A0A0A;stroke-width:1.4;stroke-linejoin:round;pointer-events:none;animation:goCur 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+@keyframes goCur{0%,20%{transform:translate(46px,26px);opacity:0}45%{transform:translate(0,0);opacity:1}55%{transform:translate(0,0) scale(.82)}65%,85%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(46px,26px);opacity:0}}
+@keyframes goPress{0%,52%,62%,100%{transform:scale(1)}56%{transform:scale(.95)}}
+.ddw .ddr-open.go:hover .go-cur{animation-play-state:paused;opacity:0}
+.motion-paused .go-cur,.motion-paused .go-btn,.motion-paused .ba-h::after{animation:none}
+@media (max-width:900px){
+  .ddw-body{grid-template-columns:1fr;grid-template-areas:"copy" "duo" "ba" "road" "cap" "go";gap:14px;padding:16px}
+  .ddw-duo .duo{justify-content:center}
+  .ddw-duo .duo .character{height:clamp(190px,50vw,250px)!important}.ddw-duo .duo-human{height:clamp(156px,41vw,206px)}
+  .ddw-duo .duo-col:first-child,.ddw-duo .duo-col:last-child{width:clamp(140px,40vw,190px)}
+  .ddw-ba{min-height:0;aspect-ratio:16/11}
+  .ba-tag{font-size:.56rem;padding:6px 8px}
+  .ddw .ddr-open.go{grid-template-columns:1fr;border-radius:24px;padding:12px;gap:10px;justify-items:stretch}
+  .go-k{text-align:center}
+  .go-btn{justify-content:space-between}
+  .go-cur{right:34px;bottom:6px}
+}
+.ddw-body>*{min-width:0}
+.ddw .ddr-open.go{min-width:0;width:100%}
+.go-bar{overflow:hidden}
+.go-url{min-width:0;flex:1}
+.ddw-duo .duo .character{height:clamp(170px,min(15vw,26vh),230px)!important}
+.ddw-duo .duo-human{height:clamp(140px,min(12.4vw,21.5vh),190px)}
+.ddw-ba{min-height:clamp(240px,27vw,400px)}
+@media (max-width:900px){.ddw .ddr-open.go{grid-template-columns:minmax(0,1fr)}.ddw-ba{min-height:0}.ddw-duo .duo .character{height:clamp(180px,48vw,240px)!important}.ddw-duo .duo-human{height:clamp(148px,39.5vw,198px)}.ddw{max-width:100%}.ddr-cap{text-align:left}}

@@ -433,6 +433,7 @@
       };
       var ai = $('#duo-ai'), hu = $('#duo-hu'), human = $('#duo-human'), bt = 0, bz = 0, DOTS = '<i class="dots"><b></b><b></b><b></b></i>';
       var pop = function (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+      ddEl._say = show;   /* lets the summary pane drive the conversation while the case study is closed */
       if (human) human.addEventListener('click', function () {   /* interrupt her: she huffs, the AI has a think about it */
         clearTimeout(bt); held = true; setTimeout(function () { held = false; }, 3200);
         hu.textContent = F.busy[bz++ % F.busy.length]; pop(hu); ai.textContent = '\u2026noted.'; pop(ai);
@@ -1639,20 +1640,34 @@
       x.addEventListener('scroll', function () { window.dispatchEvent(new Event('scroll')); if (prog) prog.style.transform = 'scaleX(' + (x.scrollTop / Math.max(1, x.scrollHeight - x.clientHeight)).toFixed(4) + ')'; }, { passive: true });
       /* the address bar follows the stage, like moving through pages of a site */
       var pp = $('#dd-pipe'); if (pp && urlEl) new MutationObserver(function () { var n = 0; $$('button', pp).forEach(function (b, i) { if (b.classList.contains('now')) n = i; }); var top = x.scrollTop < 260; var t = top ? 'the-revamp-story' : SLUG[n]; if (urlEl.textContent !== t) { urlEl.textContent = t; urlEl.classList.remove('uflip'); void urlEl.offsetWidth; urlEl.classList.add('uflip'); } }).observe(pp, { attributes: true, subtree: true, attributeFilter: ['class'] });
-      var pane = $('#ddw'); if (pane) pane.addEventListener('click', function (e) { if (!e.target.closest('button,a')) open(0); });
+      var pane = $('#ddw'); if (pane) pane.addEventListener('click', function (e) { if (!e.target.closest('button,a,.ddw-ba')) open(0); });
       var open = function (i) {
-        lastFocus = document.activeElement; dd.classList.add('dd-open'); document.documentElement.classList.add('ddx-lock'); x.setAttribute('aria-hidden', 'false'); x.scrollTop = 0;
+        lastFocus = document.activeElement; place(true); dd.classList.add('dd-open'); document.documentElement.classList.add('ddx-lock'); x.setAttribute('aria-hidden', 'false'); x.scrollTop = 0;
         window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'));
         setTimeout(function () { var c = $('#ddx-close'); if (c) c.focus({ preventScroll: true }); if (i > 0) { var pb = $$('#dd-pipe button')[i]; if (pb) pb.click(); } }, 520);
       };
-      var close = function () { dd.classList.remove('dd-open'); document.documentElement.classList.remove('ddx-lock'); x.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
+      var close = function () { place(false); dd.classList.remove('dd-open'); document.documentElement.classList.remove('ddx-lock'); x.setAttribute('aria-hidden', 'true'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
       stops.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); b.addEventListener('pointerenter', function () { held = true; mark(i); }); b.addEventListener('pointerleave', function () { held = false; }); });
       $('#ddr-open').addEventListener('click', function () { open(0); });
       $$('.ddx-close,.ddx-back', x).forEach(function (b) { b.addEventListener('click', close); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.classList.contains('dd-open')) close(); });
       /* the road walks itself: one stop lights at a time, problem to solution, then starts again */
-      var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); if (cap) { $('b', cap).textContent = $('.ddr-t', stops[n]).textContent; $('span', cap).textContent = $('.ddr-d', stops[n]).textContent; } };
-      mark(0); setInterval(function () { if (paused || held || document.hidden || dd.classList.contains('dd-open')) return; mark((k + 1) % stops.length); }, 1700);
+      var mark = function (n) { k = n; stops.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); }); road.style.setProperty('--rp', (n / (stops.length - 1)).toFixed(3)); if (cap) { $('b', cap).textContent = $('.ddr-t', stops[n]).textContent; $('span', cap).textContent = $('.ddr-d', stops[n]).textContent; } if (!dd.classList.contains('dd-open')) { if (dd._setStage) dd._setStage(n); if (dd._say) dd._say(n); typeUrl(SLUG[n]); } };
+      /* the two characters live in the summary pane and move into the case study when it opens */
+      var duo = $('.dd-guide.duo', dd), dHome = $('#ddw-duo'), rail = $('.dd-rail', dd);
+      var place = function (inside) { if (!duo) return; if (inside && rail) rail.insertBefore(duo, rail.firstChild); else if (dHome) dHome.appendChild(duo); window.dispatchEvent(new Event('resize')); };
+      place(false);
+      /* the address in the entry bar types the stage you are looking at */
+      var gt = $('#go-type'), tt = 0, typeUrl = function (s) { if (!gt) return; clearInterval(tt); var i = 0; gt.textContent = ''; tt = setInterval(function () { gt.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(tt); }, 34); };
+      /* before / after: sweeps by itself until someone drags it */
+      var ba = $('#ddw-ba'); if (ba) { var mine = false, drag = false, t0 = performance.now();
+        var setX = function (cx) { var r = ba.getBoundingClientRect(); ba.style.setProperty('--x', Math.max(4, Math.min(96, (cx - r.left) / r.width * 100)).toFixed(1) + '%'); };
+        ba.addEventListener('pointerdown', function (e) { mine = true; drag = true; ba.classList.add('used'); try { ba.setPointerCapture(e.pointerId); } catch (er) {} setX(e.clientX); e.preventDefault(); });
+        ba.addEventListener('pointermove', function (e) { if (drag) setX(e.clientX); });
+        ['pointerup', 'pointercancel'].forEach(function (ev) { ba.addEventListener(ev, function () { drag = false; }); });
+        ba.addEventListener('click', function (e) { e.stopPropagation(); });
+        var sweep = function (t) { requestAnimationFrame(sweep); if (mine || paused || dd.classList.contains('dd-open')) return; ba.style.setProperty('--x', (50 + Math.sin((t - t0) / 1500) * 34).toFixed(1) + '%'); }; requestAnimationFrame(sweep); }
+      mark(0); setInterval(function () { if (paused || held || document.hidden || dd.classList.contains('dd-open')) return; mark((k + 1) % stops.length); }, 3200);
     })();
     /* contents guide: a marker travels the route and each card lights in turn until someone takes over */
     (function () { var cards = $$('.ledger.lg2 li'), route = $('.lg-route'); if (!cards.length || !route) return; var n = -1, hold = false, seen = false, dots = $$('b', route);
