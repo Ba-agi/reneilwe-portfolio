@@ -3243,3 +3243,69 @@ html,body{margin:0}
 /* contact: pills on their own row, the three social links together on the row below */
 .ct-actions .ct-pair{flex:0 0 100%}
 @media (max-width:900px){.ct-actions{grid-template-columns:repeat(3,auto)!important;justify-content:start;gap:16px 22px!important}.ct-actions .tx-link{white-space:nowrap}}
+
+/* ============ EDITORIAL BAND v2: four words, four worlds. The whole band changes with the word. ============ */
+.interlude{position:relative;overflow:hidden;isolation:isolate}
+.interlude>.wrap{position:relative;z-index:1}
+.inter-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ib{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;-webkit-mask-image:linear-gradient(#000 0,#000 58%,transparent 92%);mask-image:linear-gradient(#000 0,#000 58%,transparent 92%)}
+.interlude[data-k="0"] .ib-s,.interlude[data-k="1"] .ib-d,.interlude[data-k="2"] .ib-c,.interlude[data-k="3"] .ib-e{opacity:1}
+/* strategy: a planner's grid with target rings closing in */
+.ib-s{background:repeating-radial-gradient(circle at 24% 46%,transparent 0 70px,rgba(233,75,135,.22) 70px 71.5px),linear-gradient(rgba(247,244,239,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(247,244,239,.06) 1px,transparent 1px) 0 0/56px 56px,radial-gradient(60% 80% at 24% 46%,rgba(233,75,135,.2),transparent 70%);animation:ibGrid 14s linear infinite}
+@keyframes ibGrid{to{background-position:0 0,56px 56px,56px 56px,0 0}}
+.ib-s::after{content:"";position:absolute;left:24%;top:46%;width:150vmax;height:1.5px;background:linear-gradient(90deg,rgba(233,75,135,.9),transparent 45%);transform-origin:0 50%;animation:ibSweep 7s linear infinite}
+@keyframes ibSweep{to{transform:rotate(360deg)}}
+/* digital: scanlines, a pixel grid and code drifting upward */
+.ib-d{background:repeating-linear-gradient(0deg,rgba(120,170,255,.07) 0 1px,transparent 1px 4px),radial-gradient(rgba(120,170,255,.28) 1px,transparent 1.6px) 0 0/22px 22px,radial-gradient(70% 90% at 30% 50%,rgba(70,110,255,.26),transparent 70%)}
+.ib-d::before,.ib-d::after{content:"<h1>  SEO  { }  </>  CTA  01  UX  meta  #  alt=\"\"  href  <p>  /*  */  KPI  @  .css  <a>  10  ui  404";position:absolute;top:0;width:13ch;font:500 15px/2.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:rgba(150,190,255,.34);word-spacing:100vw;animation:ibCode 16s linear infinite}
+.ib-d::before{left:6%}.ib-d::after{right:7%;animation-duration:22s;color:rgba(233,75,135,.4)}
+@keyframes ibCode{from{transform:translateY(20%)}to{transform:translateY(-60%)}}
+/* culture: a warm sunburst turning behind halftone dots */
+.ib-c{background:radial-gradient(rgba(255,200,120,.3) 1.6px,transparent 2.2px) 0 0/18px 18px,radial-gradient(60% 90% at 26% 50%,rgba(255,140,60,.34),rgba(233,75,135,.2) 45%,transparent 72%)}
+.ib-c::before{content:"";position:absolute;left:24%;top:48%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,170,90,.16) 0 7deg,transparent 7deg 18deg);animation:ibSweep 60s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%)}
+/* experience: stage lights swinging over a crowd glow */
+.ib-e{background:radial-gradient(80% 50% at 50% 100%,rgba(233,75,135,.3),transparent 70%)}
+.ib-e u{position:absolute;top:-10%;width:34vmax;height:130%;transform-origin:50% 0;background:linear-gradient(rgba(255,255,255,.22),rgba(233,75,135,.16) 45%,transparent 85%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);animation:ibBeam 5s ease-in-out infinite alternate}
+.ib-e u:nth-child(1){left:2%;transform:rotate(-14deg)}.ib-e u:nth-child(2){left:30%;animation-duration:6.5s;animation-delay:-2s;background:linear-gradient(rgba(180,150,255,.24),rgba(140,110,255,.14) 45%,transparent 85%)}.ib-e u:nth-child(3){left:62%;animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes ibBeam{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.motion-paused .ib,.motion-paused .ib *,.motion-paused .ib::before,.motion-paused .ib::after{animation-play-state:paused!important}
+/* her glow follows the word */
+.interlude .inter-char{transition:filter .8s ease}
+.interlude[data-k="0"] .inter-char{filter:drop-shadow(0 0 46px rgba(233,75,135,.5))}
+.interlude[data-k="1"] .inter-char{filter:drop-shadow(0 0 46px rgba(90,140,255,.6))}
+.interlude[data-k="2"] .inter-char{filter:drop-shadow(0 0 46px rgba(255,160,70,.6))}
+.interlude[data-k="3"] .inter-char{filter:drop-shadow(0 0 46px rgba(200,170,255,.6))}
+/* the four lines: every one readable, the live one large and lit */
+.interlude .thesis .tz{opacity:.62!important;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),font-size .5s cubic-bezier(.2,.8,.2,1)!important;transform-origin:left center}
+.interlude .thesis .tz:hover{opacity:.9!important}
+.interlude .thesis .tz.on{opacity:1!important;transform:scale(1.16) translateX(4px)}
+.interlude .thesis .tz i{color:rgba(247,244,239,.85)}
+.interlude[data-k="1"] .tz.on b{color:#9DC0FF}.interlude[data-k="2"] .tz.on b{color:#FFC27A}.interlude[data-k="3"] .tz.on b{color:#D9C7FF}
+.interlude .tz.on b{text-shadow:0 0 34px currentColor}
+/* ledger v2: five doors into the portfolio, large and legible */
+.lg-k{margin:clamp(26px,4vw,52px) 0 14px;color:rgba(247,244,239,.75);letter-spacing:.16em}
+.lg-k span{color:var(--pink);display:inline-block;animation:h2Nudge 1.8s ease-in-out infinite;rotate:0deg}
+.ledger.lg2{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:0!important;margin:0;padding:0;list-style:none}
+.ledger.lg2 li{border:0!important;padding:0!important;margin:0}
+.ledger.lg2 a{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;align-content:start;gap:8px;height:100%;min-height:clamp(250px,26vw,330px);padding:16px 16px 18px;border-radius:22px;overflow:hidden;isolation:isolate;text-decoration:none;color:#F7F4EF;background:#161616;border:1px solid rgba(247,244,239,.14);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .45s ease}
+.lg-im{position:absolute;inset:0;z-index:-1}
+.lg-im img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.5;filter:saturate(.9);transform:scale(1.04);transition:opacity .5s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.lg-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0,rgba(10,10,10,.2) 35%,rgba(10,10,10,.92) 78%)}
+.lg-n{font:800 clamp(2.4rem,4vw,3.6rem)/.9 var(--f-impact);letter-spacing:-.02em;color:var(--pink);font-variation-settings:"wdth" 76}
+.lg-t{align-self:end;margin-top:auto;grid-row:3;font:800 clamp(1.15rem,1.7vw,1.6rem)/1 var(--f-impact);text-transform:uppercase;letter-spacing:-.005em;font-variation-settings:"wdth" 80}
+.ledger.lg2 a{grid-template-rows:auto 1fr auto auto}
+.lg-t{grid-row:3}.lg-d{grid-row:4;font:400 clamp(.9rem,1.02vw,1rem)/1.4 var(--f-ui);color:rgba(247,244,239,.9);padding-right:34px}
+.lg-go{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font-style:normal;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ledger.lg2 a:hover,.ledger.lg2 a:focus-visible{transform:translateY(-8px);border-color:var(--pink);box-shadow:0 30px 60px -30px rgba(233,75,135,.8)}
+.ledger.lg2 a:hover .lg-im img{opacity:.85;transform:scale(1.12)}
+.ledger.lg2 a:hover .lg-go{transform:rotate(-45deg) scale(1.1)}
+@media (max-width:1100px){.ledger.lg2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){
+  .ledger.lg2{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gx,20px)*-1);padding:4px var(--gx,20px) 10px;scroll-padding-inline:var(--gx,20px)}
+  .ledger.lg2::-webkit-scrollbar{display:none}
+  .ledger.lg2 li{flex:0 0 70%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .ledger.lg2 a{min-height:240px}
+  .lg-k::after{content:"  ·  swipe";color:var(--pink)}
+  .interlude .thesis .tz.on{transform:scale(1.08)}
+  .ib-d::before,.ib-d::after{font-size:12px}
+}

@@ -1792,10 +1792,15 @@
 
       /* EDITORIAL THESIS: one keyword is active at a time as the band scrolls through; the figure gestures once per keyword */
       var th = $('.inter-words.thesis');
-      if (th) { var ln = $$('.tz', th), G = ['Think', null, 'Smile', 'Welcome'], cur = -1, q = false;
-        var run = function () { q = false; var b = th.getBoundingClientRect(), vh = innerHeight, p = Math.min(0.999, Math.max(0, (vh * 0.78 - b.top) / (vh * 0.5 + b.height))), k = paused ? cur < 0 ? 0 : cur : Math.floor(p * 4);
-          if (k === cur) return; cur = k; ln.forEach(function (l, i) { l.classList.toggle('on', i === k); }); if (G[k] && b.top < vh && b.bottom > 0) gest('reneilwe_editorial', G[k]); };
-        window.addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true }); run(); }
+      if (th) { var ln = $$('.tz', th), G = ['Think', 'Point', 'Smile', 'Welcome'], sec = th.closest('.interlude'), cur = -1, q = false, lastUser = 0, seen = false;
+        var setK = function (k) { if (k === cur) return; cur = k; ln.forEach(function (l, i) { l.classList.toggle('on', i === k); }); if (sec) sec.dataset.k = k; var b = th.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) gest('reneilwe_editorial', G[k]); };
+        var run = function () { q = false; var b = th.getBoundingClientRect(), vh = innerHeight; if (b.top > vh || b.bottom < 0) return; var p = Math.min(0.999, Math.max(0, (vh * 0.78 - b.top) / (vh * 0.5 + b.height))); lastUser = Date.now(); setK(paused ? (cur < 0 ? 0 : cur) : Math.floor(p * 4)); };
+        window.addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
+        /* each line is also a control; left alone, the band keeps cycling so it is never still */
+        ln.forEach(function (l, i) { l.style.cursor = 'pointer'; var pick = function () { lastUser = Date.now() + 2500; setK(i); }; l.addEventListener('click', pick); if (finePointer) l.addEventListener('pointerenter', pick); });
+        if (sec && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.3 }).observe(sec); else seen = true;
+        setInterval(function () { if (paused || !seen || document.hidden || Date.now() - lastUser < 2400) return; setK((cur + 1) % 4); }, 2600);
+        setK(0); }
 
       /* AFTER HOURS: gravity tag pile. Drops once, stays where it lands, can be dragged or nudged with arrow keys. */
       var gv = $('#grav');
