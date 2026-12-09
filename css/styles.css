@@ -3931,3 +3931,6 @@ section[id]{scroll-margin-top:0}
 .motion-paused .cs-next i,.motion-paused .cs-tap i::after,.motion-paused .roll-track .dot{animation:none!important}
 :is(.zoom,.tr-walk) .cs-next{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
 @media (max-width:700px){.cs-next{grid-template-columns:1fr auto;width:100%;row-gap:4px;padding:12px 12px 12px 18px;border-radius:20px}.cs-next-k{grid-column:1}.cs-next b{grid-column:1}.cs-next i{grid-column:2;grid-row:1/3}}
+/* the closing line already sits in the Build stage; hide the faded second copy at the foot of the case study */
+.ddx .dd-end{display:none!important}
+.ddx-foot{padding-top:clamp(36px,6vh,72px)}
