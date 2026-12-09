@@ -3852,3 +3852,82 @@ section[id]{scroll-margin-top:0}
 @media (min-width:1000px) and (max-width:1179px){.ddw-body{grid-template-columns:minmax(0,.9fr) auto minmax(0,1.1fr);column-gap:16px}.ddt-hu{font-size:clamp(2rem,4.1vw,3rem)}.ddt{column-gap:8px}.ddw-duo .duo-col:first-child{width:128px}.ddw-duo .duo-col:last-child{width:122px}.ddw-duo .duo-b.ai,.ddw-duo .duo-b.hu{font-size:.68rem}}
 /* --- hidden means hidden: panels and tabs that are switched off must not show (standalone site has no browser-wrapper reset) --- */
 [hidden]:not(.sc-foot button){display:none!important}
+
+/* ============ ACADEMIC PROJECTS: LIFE PASS ============ */
+/* progress line + current stage in the top bar */
+.cs-bar{overflow:visible}
+.cs-prog{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2,var(--accent)),#E94B87);transform:scaleX(0);transform-origin:0 50%;transition:transform .18s linear;border-radius:0 3px 3px 0;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.cs-steps a{position:relative;transition:opacity .25s,color .25s}
+.cs-steps a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cs-steps a.on{opacity:1;color:var(--accent);animation:none!important}.cs-steps a.on::after{transform:none}
+.cs-now{display:none;margin-left:auto;white-space:nowrap;color:var(--accent);font-weight:700}
+.cs-now.nflip{animation:csNow .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes csNow{from{opacity:0;translate:0 8px}to{opacity:1;translate:none}}
+@media (max-width:820px){.cs-now{display:block}}
+
+/* moving colour wash behind every stage */
+.cs-fx .cs-sec{position:relative;overflow:clip;isolation:isolate}
+.cs-fx .cs-sec>.wrap{position:relative;z-index:1}
+.cs-fx .cs-sec::before{content:"";position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;opacity:.0;transition:opacity 1.2s ease;
+  background:radial-gradient(38% 46% at 12% 18%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 70%),radial-gradient(34% 42% at 88% 78%,color-mix(in srgb,var(--accent2,var(--accent)) 42%,transparent),transparent 70%),radial-gradient(30% 36% at 70% 10%,rgba(233,75,135,.16),transparent 70%);
+  filter:blur(28px);animation:csWash 16s ease-in-out infinite alternate}
+.cs-fx .cs-sec:nth-of-type(even)::before{animation-direction:alternate-reverse;animation-duration:20s;transform:scaleX(-1)}
+.cs-fx .cs-sec.cs-in::before{opacity:1}
+.cs-fx .cs-sec:is(.zoom,.tr-walk,.cs-hero)::before{background:radial-gradient(40% 50% at 14% 20%,rgba(255,255,255,.16),transparent 70%),radial-gradient(36% 44% at 86% 80%,color-mix(in srgb,var(--accent2,#fff) 40%,transparent),transparent 70%)}
+@keyframes csWash{0%{translate:-4% -3%;rotate:0deg}50%{translate:5% 4%;rotate:4deg}100%{translate:-2% 6%;rotate:-3deg}}
+.motion-paused .cs-fx .cs-sec::before{animation-play-state:paused}
+
+/* each stage rises in, piece by piece */
+.cs-fx .cs-sec:not(.cs-hero)>.wrap>*{opacity:0;translate:0 34px;filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.cs-fx .cs-sec.cs-in>.wrap>*{opacity:1;translate:none;filter:none}
+.cs-fx .cs-sec.cs-in>.wrap>*:nth-child(2){transition-delay:.1s}.cs-fx .cs-sec.cs-in>.wrap>*:nth-child(3){transition-delay:.2s}.cs-fx .cs-sec.cs-in>.wrap>*:nth-child(4){transition-delay:.3s}.cs-fx .cs-sec.cs-in>.wrap>*:nth-child(5){transition-delay:.38s}.cs-fx .cs-sec.cs-in>.wrap>*:nth-child(n+6){transition-delay:.46s}
+.cs-fx .cs-sec>.wrap>.label:first-child{position:relative;justify-self:start;padding-left:44px}
+.cs-fx .cs-sec>.wrap>.label:first-child::before{content:"";position:absolute;left:0;top:50%;width:34px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .25s}
+.cs-fx .cs-sec.cs-in>.wrap>.label:first-child::before{transform:none}
+
+/* "this plays, and you can tap it" cue */
+.cs-tap{display:inline-flex;align-items:center;gap:9px;justify-self:start;margin-top:clamp(10px,1.6vw,18px);padding:6px 12px 6px 9px;border-radius:999px;font-size:.62rem;letter-spacing:.14em;color:var(--fg);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);width:max-content;max-width:100%}
+.cs-tap i{position:relative;width:9px;height:9px;border-radius:50%;background:#E94B87;flex:none}
+.cs-tap i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #E94B87;animation:csPing 1.5s ease-out infinite}
+.cs-tap.held i::after{animation-duration:2.6s}
+@keyframes csPing{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.cs-tap+.prof-tabs,.cs-tap+.persona-tabs{margin-top:10px}
+.zoom .cs-tap,.tr-walk .cs-tap{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+
+/* tab pills: fuller, with a timer sweep while they play */
+.prof-tabs button,.persona-tabs button{position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s,translate .25s,box-shadow .25s}
+.prof-tabs button:hover,.persona-tabs button:hover{translate:0 -3px;border-color:var(--accent);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+.prof-tabs button[aria-selected=true],.persona-tabs button[aria-selected=true]{box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 90%,transparent);translate:0 -2px}
+.ap :is(button[aria-selected=true],button[aria-pressed=true])::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.55;transform-origin:0 50%;animation:apFill 4.2s linear both}
+.ap.ap-hold :is(button[aria-selected=true],button[aria-pressed=true])::after{animation-play-state:paused}
+.ap:not(.ap-seen) :is(button[aria-selected=true],button[aria-pressed=true])::after{animation-play-state:paused}
+@keyframes apFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.motion-paused .ap :is(button[aria-selected=true],button[aria-pressed=true])::after{animation:none;transform:scaleX(0)}
+/* stepper dots: unvisited ones breathe so they read as buttons */
+.roll-track button{cursor:pointer}
+.roll-track button:not([aria-pressed=true]) .dot{animation:dotBreathe 2.2s ease-in-out infinite}
+.roll-track button:nth-child(odd):not([aria-pressed=true]) .dot{animation-delay:.5s}
+.roll-track button:hover{opacity:1}.roll-track button:hover .dot{transform:scale(1.35);border-color:var(--accent)}
+.roll-track button[aria-pressed=true] .dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}
+@keyframes dotBreathe{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.zoom-tabs button,.eco-list button{transition:opacity .3s,color .3s,translate .3s}
+.zoom-tabs button:hover,.eco-list button:hover{opacity:.85;translate:0 -3px}
+.zoom-tabs button,.eco-list button,.bud-list button{position:relative}
+
+/* panels change with a clear move */
+.cs-fx [data-pane].on:not(.zoom-pane){animation:paneIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes paneIn{from{opacity:0;translate:26px 0;filter:blur(6px)}to{opacity:1;translate:none;filter:none}}
+.cs-fx .prof-pane li{transition:translate .25s,box-shadow .25s,border-color .25s}
+.cs-fx .prof-pane li:hover{translate:0 -5px;box-shadow:0 18px 30px -20px rgba(10,10,10,.5)}
+
+/* next-stage button */
+.cs-next{justify-self:start;display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:14px;margin-top:clamp(12px,2vw,28px);padding:10px 10px 10px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 28%,transparent);background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--fg);cursor:pointer;transition:translate .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s}
+.cs-next-k{font:600 .62rem/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.cs-next b{font:800 clamp(1.05rem,1.6vw,1.4rem)/1 var(--f-impact);text-transform:uppercase;letter-spacing:.01em}
+.cs-next i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent,#fff);font-style:normal;font-size:1.05rem;animation:csBob 1.5s ease-in-out infinite}
+.cs-next:hover{translate:0 -4px;border-color:var(--accent);box-shadow:0 20px 34px -20px color-mix(in srgb,var(--accent) 90%,transparent)}
+.cs-next:hover i{background:#E94B87;color:#fff}
+@keyframes csBob{0%,100%{translate:0 -3px}50%{translate:0 4px}}
+.motion-paused .cs-next i,.motion-paused .cs-tap i::after,.motion-paused .roll-track .dot{animation:none!important}
+:is(.zoom,.tr-walk) .cs-next{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+@media (max-width:700px){.cs-next{grid-template-columns:1fr auto;width:100%;row-gap:4px;padding:12px 12px 12px 18px;border-radius:20px}.cs-next-k{grid-column:1}.cs-next b{grid-column:1}.cs-next i{grid-column:2;grid-row:1/3}}

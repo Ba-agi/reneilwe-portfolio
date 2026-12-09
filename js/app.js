@@ -784,6 +784,53 @@
     });
     $$('.drag', caseDlg).forEach(dragScroll);
     liveCase();
+    caseLife(p);
+  }
+  /* Life inside a case study: progress line, current stage, section reveals, self-playing tab bars with a clear "tap" cue, and a next-stage button */
+  function caseLife(p) {
+    var dlg = caseDlg, bar = $('.cs-bar', dlg); if (!bar) return;
+    dlg.classList.add('cs-fx');
+    var prog = document.createElement('i'); prog.className = 'cs-prog'; prog.setAttribute('aria-hidden', 'true'); bar.appendChild(prog);
+    var now = document.createElement('span'); now.className = 'cs-now label'; now.setAttribute('aria-hidden', 'true'); $('.cs-bar-in', dlg).appendChild(now);
+    var links = $$('.cs-steps a', dlg), secs = links.map(function (a) { return dlg.querySelector('#' + a.dataset.to); });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    /* next-stage button at the foot of each stage */
+    secs.forEach(function (sec, i) {
+      var real = function (x) { return x && x.classList && x.classList.contains('cs-sec'); }; if (!real(sec)) return; var nx = null, j = i + 1; while (j < secs.length && !nx) { if (real(secs[j])) nx = secs[j]; j++; } if (!nx) return;
+      var w = $('.wrap', sec) || sec, b = document.createElement('button'); b.type = 'button'; b.className = 'cs-next'; b.setAttribute('data-cursor', 'NEXT');
+      b.innerHTML = '<span class="cs-next-k">Next &middot; ' + pad(j) + ' / ' + pad(secs.length) + '</span><b>' + esc(links[j - 1].textContent) + '</b><i aria-hidden="true">&darr;&#xFE0E;</i>';
+      b.addEventListener('click', function () { nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); w.appendChild(b);
+    });
+    /* progress + current stage */
+    var cur = -1, q = false;
+    var run = function () { q = false; if (!dlg.open) return;
+      var max = dlg.scrollHeight - dlg.clientHeight; prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, dlg.scrollTop / max) : 0).toFixed(4) + ')';
+      var at = -1, line = dlg.clientHeight * 0.42; secs.forEach(function (s2, i) { if (s2 && s2.getBoundingClientRect().top <= line) at = i; });
+      if (at !== cur) { cur = at; links.forEach(function (a, i) { a.classList.toggle('on', i === at); }); now.textContent = at < 0 ? '' : pad(at + 1) + ' / ' + pad(secs.length) + ' \u00b7 ' + links[at].textContent; now.classList.remove('nflip'); void now.offsetWidth; now.classList.add('nflip'); if (at >= 0 && links[at].scrollIntoView && window.innerWidth > 820) { var st = links[at].parentNode; st.scrollLeft = links[at].offsetLeft - st.clientWidth / 2; } }
+    };
+    dlg.addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true }); run();
+    /* section reveals */
+    var all = $$('.cs-sec', dlg);
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sio.unobserve(e.target); e.target.classList.add('cs-in'); } }); }, { root: dlg, threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      all.forEach(function (s2) { sio.observe(s2); });
+    } else all.forEach(function (s2) { s2.classList.add('cs-in'); });
+    /* self-playing tab bars and steppers: they move on their own while in view, and hand over the moment someone taps */
+    $$('[data-group]', dlg).forEach(function (g) {
+      var name = g.dataset.group, btns = $$('[data-pick]', dlg).filter(function (b) { return b.dataset.group2 === name; }), vals = [];
+      btns.forEach(function (b) { if (vals.indexOf(b.dataset.pick) < 0) vals.push(b.dataset.pick); });
+      if (vals.length < 2 || g.dataset.hover) return;
+      var panes = $$('[data-pane="' + name + '"]', dlg), seen = false, user = false, hold = false, T = 4200, timer = 0;
+      g.classList.add('ap');
+      var cue = document.createElement('span'); cue.className = 'cs-tap label'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<i></i>Playing &middot; tap any to explore';
+      if (g.parentNode && !g.closest('.fridge')) g.parentNode.insertBefore(cue, g);
+      var curVal = function () { var b = btns.filter(function (x) { return x.getAttribute('aria-selected') === 'true' || x.getAttribute('aria-pressed') === 'true'; })[0]; return b ? b.dataset.pick : vals[0]; };
+      var stop = function () { if (user) return; user = true; g.classList.remove('ap'); g.classList.add('ap-done'); cue.innerHTML = '<i></i>Tap any to explore'; cue.classList.add('held'); clearInterval(timer); };
+      btns.forEach(function (b) { b.addEventListener('pointerdown', stop); b.addEventListener('keydown', stop); });
+      panes.forEach(function (pn) { pn.addEventListener('pointerenter', function () { hold = true; g.classList.add('ap-hold'); }); pn.addEventListener('pointerleave', function () { hold = false; g.classList.remove('ap-hold'); }); });
+      timer = setInterval(function () { if (!dlg.open || !dlg.contains(g)) { clearInterval(timer); return; } if (user || hold || paused || !seen || !g.offsetParent) return; var i = vals.indexOf(curVal()), nv = vals[(i + 1) % vals.length], nb = btns.filter(function (x) { return x.dataset.pick === nv; })[0]; if (nb) nb.click(); }, T);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; g.classList.toggle('ap-seen', seen); }, { root: dlg, threshold: 0.6 }).observe(g); else seen = true;
+    });
   }
   /* galleries, count-ups and draw-on-view infographics inside a case study */
   function liveCase() {
