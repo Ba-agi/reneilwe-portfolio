@@ -3850,3 +3850,5 @@ html.ddx-lock #sec-say{display:none}
 @media (max-width:820px){.chap.swarm{min-height:clamp(200px,38vh,420px)}}
 section[id]{scroll-margin-top:0}
 @media (min-width:1000px) and (max-width:1179px){.ddw-body{grid-template-columns:minmax(0,.9fr) auto minmax(0,1.1fr);column-gap:16px}.ddt-hu{font-size:clamp(2rem,4.1vw,3rem)}.ddt{column-gap:8px}.ddw-duo .duo-col:first-child{width:128px}.ddw-duo .duo-col:last-child{width:122px}.ddw-duo .duo-b.ai,.ddw-duo .duo-b.hu{font-size:.68rem}}
+/* --- hidden means hidden: panels and tabs that are switched off must not show (standalone site has no browser-wrapper reset) --- */
+[hidden]:not(.sc-foot button){display:none!important}
