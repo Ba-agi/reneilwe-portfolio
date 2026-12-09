@@ -3783,3 +3783,70 @@ html.ddx-lock #sec-say{display:none}
 #sc-grid>div:nth-child(4) li:hover{transform:scale(1.08) rotate(-2deg);background:var(--pink);border-color:var(--pink);color:#fff}
 .motion-paused #sc-grid li,.motion-paused #sc-grid li::before{animation:none!important}
 @media (max-width:900px){.sc-info .sc-row{min-height:52px}}
+
+/* ============ FIT PASS (9 Dec): one-screen Digital Desk, balanced section heights ============ */
+/* --- Digital Desk pane: sized from the viewport height so it fits one screen at 100% zoom --- */
+@media (min-width:1000px){
+  #digital-desk{--r1:clamp(250px,calc(100vh - 404px - 2vw),500px);padding-top:clamp(12px,2vh,26px)!important;padding-bottom:clamp(28px,5vh,60px)!important;scroll-margin-top:-4px}
+  #digital-desk>.wrap{padding-top:clamp(4px,1vh,14px)}
+  #digital-desk .sec-head{margin-bottom:clamp(10px,1.5vh,16px)!important}
+  .ddw-bar{height:42px}
+  .ddw-body{grid-template-columns:minmax(0,.86fr) auto minmax(0,1.14fr);grid-template-areas:"copy duo ba" "road road road" "cap cap cap" "go go go";gap:clamp(8px,1.3vh,14px) clamp(16px,2.2vw,34px);padding:clamp(12px,2vh,22px) clamp(18px,2.4vw,34px) clamp(12px,1.8vh,20px);align-items:center}
+  .ddw-body .dd-desk{align-self:center}
+  .ddw-body .dd-desk>div{gap:clamp(10px,1.8vh,20px)!important}
+  .ddt-hu{font-size:clamp(2.3rem,min(4.3vw,8.6vh),4.25rem)}
+  .ddt-ai{font-size:clamp(1.25rem,min(2.3vw,4.6vh),2.4rem)}
+  .ddw-body .dd-desk .serif{font-size:clamp(.98rem,min(1.25vw,2.3vh),1.2rem)!important;max-width:30ch!important}
+  .ddw-duo{align-self:end}
+  .ddw-duo .duo{column-gap:clamp(8px,1.2vw,18px);row-gap:6px}
+  .ddw-duo .duo .character{height:clamp(130px,calc(var(--r1) - 128px),290px)!important}
+  .ddw-duo .duo-human{height:clamp(108px,calc((var(--r1) - 128px)*.825),240px)}
+  .ddw-duo .duo-col:first-child{width:clamp(140px,11.4vw,176px)}.ddw-duo .duo-col:last-child{width:clamp(132px,10.6vw,164px)}
+  .ddw-duo .duo-b.ai,.ddw-duo .duo-b.hu{font-size:.72rem;padding:7px 9px;min-height:4.2em}
+  .ddw-ba{height:var(--r1);min-height:0;align-self:center}
+  .ddw .ddr-road{gap:4px}
+  .ddw .ddr-cap{margin-top:-2px}
+  .ddw .ddr-open.go{padding:6px 6px 6px clamp(14px,1.6vw,20px)}
+}
+/* --- transition blocks: shorter, type scaled to the screen height --- */
+@media (min-width:821px){
+  .chap.swarm{min-height:clamp(250px,46vh,470px);padding-block:clamp(28px,5vh,56px) clamp(4px,1vh,12px)}
+  .chap.swarm .chap-say{font-size:clamp(2.2rem,min(4.8vw,8.2vh),5.4rem)}
+  .chap.swarm.chap-f2f{min-height:clamp(280px,50vh,480px)}
+  .chap.swarm.chap-f2f .chap-say{font-size:clamp(2rem,min(4vw,7vh),4.4rem)}
+}
+/* --- section rhythm --- */
+@media (min-width:901px){
+  .sec{padding-block:clamp(44px,7.4vh,92px)}
+  #concept-lab{padding-top:clamp(28px,4.6vh,52px)!important}
+  .sec:not(#digital-desk):not(#top):not(.interlude){padding-bottom:clamp(44px,7.4vh,92px)!important}
+  .sec-head{margin-bottom:clamp(20px,3.4vh,44px)}
+  .sec.interlude{padding-block:clamp(40px,6.4vh,80px)}
+  .lg-head{margin-top:clamp(28px,4.6vh,56px)}
+  .ledger.lg2 a{min-height:clamp(200px,31vh,330px)}
+}
+/* --- fit pass 2: section internals scaled to the screen height (desktop / laptop) --- */
+@media (min-width:1100px){
+  .cn{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr)}.cn-set{max-width:none}
+}
+@media (min-width:901px){
+  .sec-head .ch-h,.ah-grid .character{height:clamp(240px,min(37vw,42vh),480px)}
+  #lab .w-art{width:min(100%,46vh)}
+  .lab{margin-top:clamp(12px,2vh,28px)}
+  .lab-shelf{margin-top:clamp(20px,3.4vh,40px)}
+  .wall{margin-block:clamp(20px,3.6vh,48px)}
+  .dest{margin-top:clamp(20px,3.6vh,44px)}
+  .dest a{padding-block:clamp(10px,2vh,22px)}
+  .clip-wrap{margin-top:clamp(22px,4vh,48px)}
+  .ah-cta{margin-top:clamp(16px,2.6vh,32px)}
+  #dna .shortcut{margin-top:clamp(32px,5.4vh,64px)}
+  .ct-foot{margin-top:clamp(28px,5vh,60px)!important}
+}
+/* --- soft one-shot scroll reveal (class removed by JS when finished) --- */
+.fxr{opacity:0;translate:0 28px}
+.fxr.fxr-on{opacity:1;translate:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}
+.motion-paused .fxr{opacity:1;translate:none}
+/* --- tablet and phone: shorter transition blocks, steadier anchors --- */
+@media (max-width:820px){.chap.swarm{min-height:clamp(200px,38vh,420px)}}
+section[id]{scroll-margin-top:0}
+@media (min-width:1000px) and (max-width:1179px){.ddw-body{grid-template-columns:minmax(0,.9fr) auto minmax(0,1.1fr);column-gap:16px}.ddt-hu{font-size:clamp(2rem,4.1vw,3rem)}.ddt{column-gap:8px}.ddw-duo .duo-col:first-child{width:128px}.ddw-duo .duo-col:last-child{width:122px}.ddw-duo .duo-b.ai,.ddw-duo .duo-b.hu{font-size:.68rem}}

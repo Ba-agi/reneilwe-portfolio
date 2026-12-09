@@ -1951,5 +1951,14 @@
     })();
     $('#case').addEventListener('cancel', function (e) { e.preventDefault(); var c = $('#case'); if (c._lbClose) c._lbClose(); else closeCase(); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  /* Soft scroll reveal for the main block of each section. One-shot, no scroll-jacking; classes are removed afterwards so nothing stays transformed. */
+  function softReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = [].slice.call(document.querySelectorAll('#ddw, #lab, .cn, #wall, .wall-foot, .dest, .ah-cta, .dna, #recruiter, .ct-grid, .lg-head, .ledger.lg2'));
+    var done = function (e) { e.classList.remove('fxr', 'fxr-on'); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (!x.isIntersecting) return; var e = x.target; io.unobserve(e); e.classList.add('fxr-on'); setTimeout(function () { done(e); }, 900); }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    els.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < window.innerHeight * 0.95) return; e.classList.add('fxr'); io.observe(e); });
+    setTimeout(function () { els.forEach(function (e) { if (e.classList.contains('fxr') && e.getBoundingClientRect().top < window.innerHeight) { io.unobserve(e); e.classList.add('fxr-on'); setTimeout(function () { done(e); }, 900); } }); }, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); softReveal(); }); else { boot(); softReveal(); }
 })();
