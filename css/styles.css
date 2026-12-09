@@ -3934,3 +3934,6 @@ section[id]{scroll-margin-top:0}
 /* the closing line already sits in the Build stage; hide the faded second copy at the foot of the case study */
 .ddx .dd-end{display:none!important}
 .ddx-foot{padding-top:clamp(36px,6vh,72px)}
+/* cursor: on its own layer so page animation never holds it back */
+.cursor{will-change:transform;contain:layout style}
+.c-ring{will-change:translate,transform}

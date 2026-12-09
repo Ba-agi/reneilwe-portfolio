@@ -1282,7 +1282,7 @@
     if (!finePointer) return;
     var el = $('#cursor'), x = 0, y = 0, cx = 0, cy = 0, started = false, last = null, spin = 0, down = false, lastX = 0;
     el.innerHTML = '<i class="c-ring"></i><i class="c-corners"><b></b><b></b><b></b><b></b></i><i class="c-dot"></i><span class="c-label"></span>';
-    var label = $('.c-label', el);
+    var label = $('.c-label', el), ring = $('.c-ring', el);
     /* what the pointer is over decides the lens state; every message here is also written on the component */
     var read = function (t) {
       var c = t.closest ? t.closest('[data-cursor]') : null, v = c ? c.dataset.cursor : '';
@@ -1296,13 +1296,14 @@
       return ['', ''];
     };
     var loop = function () {
-      var k = paused ? 1 : 0.34;   /* about 60 ms of lag; none when motion is paused */
-      cx += (x - cx) * k; cy += (y - cy) * k; el.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      /* the dot and label sit exactly on the pointer (moved in the mousemove handler); only the ring trails, and only slightly */
+      var k = paused ? 1 : 0.55;
+      cx += (x - cx) * k; cy += (y - cy) * k; ring.style.translate = (cx - x).toFixed(1) + 'px ' + (cy - y).toFixed(1) + 'px';
       if (!down) spin *= 0.9; el.style.setProperty('--spin', spin.toFixed(1) + 'deg');
       requestAnimationFrame(loop);
     };
     document.addEventListener('mousemove', function (e) {
-      x = e.clientX; y = e.clientY;
+      x = e.clientX; y = e.clientY; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       if (down) { spin = Math.max(-60, Math.min(60, spin + (e.clientX - lastX) * 0.6)); lastX = e.clientX; }
       if (!started) { started = true; cx = x; cy = y; document.documentElement.classList.add('has-cursor'); loop(); }
       if (e.target === last) return; last = e.target;
