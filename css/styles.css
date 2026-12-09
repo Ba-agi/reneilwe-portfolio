@@ -3937,3 +3937,18 @@ section[id]{scroll-margin-top:0}
 /* cursor: on its own layer so page animation never holds it back */
 .cursor{will-change:transform;contain:layout style}
 .c-ring{will-change:translate,transform}
+
+/* ============ NORMAL MOUSE POINTER (custom pink cursor removed) ============ */
+.cursor{display:none!important}
+a,button,[role="tab"],summary,label[for],[data-cursor]:not(.character):not([data-cursor="DRAG"]),.world,.ix,.tz{cursor:pointer}
+[data-cursor="DRAG"],.drag,.ddw-ba{cursor:grab}
+[data-cursor="DRAG"]:active,.drag:active{cursor:grabbing}
+.ddw-ba{cursor:ew-resize}
+button:disabled{cursor:default}
+/* clickable things answer the pointer: a soft pink halo when you are over them */
+@media (hover:hover){
+  :is(button,a,[role="tab"])[data-cursor]{transition:box-shadow .25s ease,filter .25s ease}
+  :is(button,a,[role="tab"])[data-cursor]:hover{box-shadow:0 0 0 2px rgba(233,75,135,.55),0 0 0 8px rgba(233,75,135,.14)}
+  .world:hover,.ledger.lg2 a:hover{filter:saturate(1.08)}
+}
+:is(a,button,[role="tab"],summary):focus-visible{outline:2px solid #E94B87;outline-offset:3px}

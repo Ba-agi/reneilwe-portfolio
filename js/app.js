@@ -1279,6 +1279,7 @@
 
   /* ---------- context-aware cursor (fine pointers only) ---------- */
   function cursor() {
+    return;   /* custom cursor removed (9 Dec): the normal system pointer is used everywhere */
     if (!finePointer) return;
     var el = $('#cursor'), x = 0, y = 0, cx = 0, cy = 0, started = false, last = null, spin = 0, down = false, lastX = 0;
     el.innerHTML = '<i class="c-ring"></i><i class="c-corners"><b></b><b></b><b></b><b></b></i><i class="c-dot"></i><span class="c-label"></span>';
