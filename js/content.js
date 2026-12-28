@@ -578,8 +578,7 @@ window.RM = {
     education: [
       ['Advanced Diploma in Marketing', 'University of Johannesburg', 'Feb 2026 to present'],
       ['Diploma in Marketing', 'University of Johannesburg', 'Feb 2023 to Nov 2025'],
-      ['Higher Certificate in Marketing', 'University of Johannesburg', 'Feb 2022 to Nov 2022'],
-      ['National Senior Certificate', 'Hoërskool Ben Vorster', 'Jan 2016 to Dec 2021']
+      ['Higher Certificate in Marketing', 'University of Johannesburg', 'Feb 2022 to Nov 2022']
     ],
     experience: [
       ['Marketing Internship', 'FlexiSolutions', 'Apr 2026 to Sep 2026'],
